@@ -22,7 +22,7 @@ Jeder Meilenstein endet mit grünen Tests, aktualisierter Dokumentation und Comm
 ### M1 – Fundament (keine externen Konten nötig)
 1. ✅ pnpm-Monorepo, TypeScript strict, gemeinsame `tsconfig`, Vitest, Lint/Format, Skripte `typecheck/test/build`.
 2. ✅ Next.js-App in `apps/web` mit Tailwind und shadcn/ui-Grundlayout (Kopfzeile, leere Projektseite, Fehlerseite), deutsche Texte.
-3. CI-Workflow (GitHub Actions) – sobald das GitHub-Repository existiert.
+3. ✅ CI-Workflow (GitHub Actions).
 
 **Ergebnis:** `pnpm install && pnpm typecheck && pnpm test && pnpm build` grün.
 

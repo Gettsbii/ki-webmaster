@@ -1,11 +1,11 @@
 # PROJECT_STATUS.md – Aktueller Projektstand
 
-**Stand:** 2026-12-07 · **Phase:** 1 (Projektfundament) · **Meilenstein:** M1 abgeschlossen bis auf CI
+**Stand:** 2026-12-07 · **Phase:** 1 (Projektfundament) · **Meilenstein:** M1 abgeschlossen
 
 ## Tatsächlicher Stand
 
 - Architektur und MVP-Plan von Jens am 2026-12-07 **freigegeben** (ADR-001 bis ADR-013 angenommen).
-- GitHub-Repository `Gettsbii/ki-webmaster` (privat) angelegt. **Push steht noch aus:** Die Claude GitHub App ist für das Repository noch nicht freigegeben; bis dahin liegt der Stand lokal in der Cloud-Sitzung und als Sicherung in den Projektdateien.
+- GitHub-Repository `Gettsbii/ki-webmaster` (privat), Branch `main`, gepusht. CI-Workflow `.github/workflows/ci.yml` (lint, typecheck, test, build).
 - Monorepo-Grundgerüst lauffähig:
   - pnpm-Workspaces, TypeScript 7 strict (`tsconfig.base.json`), Vitest 5, Biome 2 (Lint + Format).
   - `apps/web`: Next.js 16.5, React 19.3, Tailwind CSS 4.3, shadcn/ui (Button, Card, Badge, Alert). Seiten: Startseite, `/projekte` (sichtbar als „In Entwicklung“ gekennzeichnet, keine Attrappe), 404-Seite, Fehlerseite. Deutsch, Sprunglink „Zum Inhalt“.
@@ -20,17 +20,15 @@
 
 ## Offene Entscheidungen / Aufgaben für Jens
 
-1. Claude GitHub App für `ki-webmaster` freigeben, damit gepusht werden kann.
-2. Später: Anthropic-API-Schlüssel (ab M4), Cloud-Konten Supabase/Vercel/Inngest, konkrete Tariflimits, Steuerbehandlung, Datenübermittlung an KI-Anbieter, Hosting-Anbieter, Sprach-zu-Text-Dienst.
+1. Später: Anthropic-API-Schlüssel (ab M4), Cloud-Konten Supabase/Vercel/Inngest, konkrete Tariflimits, Steuerbehandlung, Datenübermittlung an KI-Anbieter, Hosting-Anbieter, Sprach-zu-Text-Dienst.
 
 ## Bekannte Probleme / Hinweise
 
 - shadcn-Registry ist aus der Cloud-Umgebung nicht erreichbar (ADR-015); neue Komponenten werden aus dem shadcn-Repository übernommen.
-- CI-Workflow (ROADMAP M1, Punkt 3) folgt nach dem ersten Push.
 - Rechtliche Themen (Urheberrecht importierter Inhalte, Pflichtangaben) siehe `docs/SECURITY.md` §3.
 
 ## Nächste konkrete Schritte
 
-1. **Push + CI:** nach Freigabe der GitHub App pushen und GitHub-Actions-Workflow (typecheck, lint, test, build) anlegen.
+1. **CI prüfen:** ersten Lauf des GitHub-Actions-Workflows `.github/workflows/ci.yml` kontrollieren.
 2. **`website-schema` v1 (M2):** Zod-Schemas für `SiteModel` und `ChangeOperation`, `validateSite`, `applyChanges`, Faktenregel, drei fiktive Fixtures, vollständige Unit-Tests.
 3. **`website-renderer` Grundversion (M2):** HTML-Builder mit Escaping, Theme-CSS, sechs Basisabschnitte, Skript `pnpm render:fixture`, Snapshot-Tests.
