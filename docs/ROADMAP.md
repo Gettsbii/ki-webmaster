@@ -27,7 +27,7 @@ Jeder Meilenstein endet mit grünen Tests, aktualisierter Dokumentation und Comm
 **Ergebnis:** `pnpm install && pnpm typecheck && pnpm test && pnpm build` grün.
 
 ### M2 – Website-Schema und Renderer (keine externen Konten, keine KI-Kosten)
-1. `website-schema`: `SiteModel` v1, `ChangeOperation`, `validateSite`, `applyChanges`, Faktenregel, Fixtures (Verein, Musiker/DJ, Handwerk).
+1. ✅ `website-schema`: `SiteModel` v1, `ChangeOperation`, `validateSite`, `applyChanges`, Faktenregel, Fixtures (Verein, Musiker/DJ, Handwerk).
 2. `website-renderer`: HTML-Builder mit Escaping, Theme → CSS, Abschnitte Hero, Text, Leistungen (F-050), Galerie (F-049), Öffnungszeiten (F-051), Kontakt (F-053), CTA, Fußzeile mit Impressum-/Datenschutz-Verweis.
 3. Branchenabschnitte Veranstaltungen (F-044), Team (F-046), Auftritte (F-047).
 4. Skript `pnpm render:fixture <name>` → Ordner, im Browser lokal öffnbar. Vorschau-Seite in der App mit Mobil/Tablet/Desktop (F-029, F-043) auf Basis der Fixtures.

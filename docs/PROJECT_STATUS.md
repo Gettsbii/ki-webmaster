@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md – Aktueller Projektstand
 
-**Stand:** 2026-12-07 · **Phase:** 1 (Projektfundament) · **Meilenstein:** M1 abgeschlossen
+**Stand:** 2026-12-07 · **Phase:** 4 vorgezogen (Rendering-Grundlagen) · **Meilenstein:** M1 abgeschlossen, M2 in Arbeit
 
 ## Tatsächlicher Stand
 
@@ -9,13 +9,16 @@
 - Monorepo-Grundgerüst lauffähig:
   - pnpm-Workspaces, TypeScript 7 strict (`tsconfig.base.json`), Vitest 5, Biome 2 (Lint + Format).
   - `apps/web`: Next.js 16.5, React 19.3, Tailwind CSS 4.3, shadcn/ui (Button, Card, Badge, Alert). Seiten: Startseite, `/projekte` (sichtbar als „In Entwicklung“ gekennzeichnet, keine Attrappe), 404-Seite, Fehlerseite. Deutsch, Sprunglink „Zum Inhalt“.
-  - `pnpm typecheck`, `pnpm lint`, `pnpm test` (2 Tests), `pnpm build` sind grün.
-- Pakete unter `packages/` enthalten weiterhin nur ihre README (noch kein Code).
+  - `pnpm typecheck`, `pnpm lint`, `pnpm test` (47 Tests), `pnpm build` sind grün.
+- `packages/website-schema` v1 implementiert: Zod-Schemas für `SiteModel` (10 Abschnittstypen, Fakten mit Herkunft, Theme mit kuratierten Schriften), `validateSite`, `applyChanges` (16 Operationen, atomar, Faktenregel für KI), `migrateSite`, `sectionCatalog`, Kontrastberechnung. 45 Unit-Tests.
+- Drei fiktive Modell-Fixtures unter `tests/fixtures/models/` (Verein, DJ, Handwerk).
+- Übrige Pakete unter `packages/` enthalten weiterhin nur ihre README.
 - Alle Funktionen F-001–F-084: Status `offen` (Schritt 1 ist Infrastruktur, keine Backlog-Funktion).
 
 ## Zuletzt abgeschlossen
 
-- Entwicklungsschritt 1: Monorepo- und Next.js-Grundgerüst (ROADMAP M1, Punkte 1 und 2).
+- Entwicklungsschritt 2: `website-schema` v1 (ROADMAP M2, Punkt 1).
+- Entwicklungsschritt 1: Monorepo- und Next.js-Grundgerüst, CI (ROADMAP M1).
 - Neue Entscheidungen: ADR-014 (TypeScript 7 + Biome), ADR-015 (shadcn-Komponenten aus offiziellem Repository).
 
 ## Offene Entscheidungen / Aufgaben für Jens
@@ -29,6 +32,11 @@
 
 ## Nächste konkrete Schritte
 
-1. **CI prüfen:** ersten Lauf des GitHub-Actions-Workflows `.github/workflows/ci.yml` kontrollieren.
-2. **`website-schema` v1 (M2):** Zod-Schemas für `SiteModel` und `ChangeOperation`, `validateSite`, `applyChanges`, Faktenregel, drei fiktive Fixtures, vollständige Unit-Tests.
-3. **`website-renderer` Grundversion (M2):** HTML-Builder mit Escaping, Theme-CSS, sechs Basisabschnitte, Skript `pnpm render:fixture`, Snapshot-Tests.
+1. **`website-renderer` Grundversion (M2):** HTML-Builder mit Escaping, Theme → CSS (lokale Schriften), Abschnitte Hero, Text, Leistungen, Galerie, Öffnungszeiten, Kontakt, CTA, Fußzeile mit Impressum-/Datenschutz-Verweis; Skript `pnpm render:fixture <name>`; Snapshot-Tests. Fertig, wenn eine Fixture-Seite lokal ohne App im Browser läuft.
+2. **Branchenabschnitte im Renderer (M2):** Veranstaltungen (F-044), Team (F-046), Auftritte (F-047).
+3. **Vorschau in der App (M2):** Vorschauseite mit Mobil/Tablet/Desktop auf Basis der Fixtures (F-029, F-043).
+
+## Hinweise für die nächste Sitzung
+
+- Fakten-Herkunft kennt bewusst keine „KI“-Quelle; beim Renderer im Produktionsmodus fehlende Fakten ausblenden, in der Vorschau sichtbar markieren.
+- Schriften (`FONT_IDS`) müssen im Renderer lokal eingebettet werden (keine Font-CDNs); Lizenzdateien mitliefern.

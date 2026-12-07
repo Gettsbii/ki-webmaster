@@ -1,6 +1,6 @@
 # DATA_MODEL.md – Datenmodell, Mandantentrennung, Berechtigungen
 
-> Status: **Entwurf, noch nicht als Migration umgesetzt.** Spalten mit (MVP) werden im MVP angelegt; der Rest ist vorgesehen, damit spätere Phasen kein Umbau des Kerns erfordern.
+> Status: Tabellen **Entwurf, noch nicht als Migration umgesetzt**; Webseitenmodell (§6–7) **implementiert**. Spalten mit (MVP) werden im MVP angelegt; der Rest ist vorgesehen, damit spätere Phasen kein Umbau des Kerns erfordern.
 
 ## 1. Grundsätze
 
@@ -100,75 +100,77 @@ RLS wird mit eigenen Tests geprüft (zwei Organisationen, Kreuzzugriff muss sche
 
 ---
 
-## 6. Website-Modell (`SiteModel`, Schema v1 – Entwurf)
+## 6. Website-Modell (`SiteModel`, Schema v1 – implementiert)
 
-Definiert in `packages/website-schema` (Zod). Gespeichert in `site_versions.model`.
+Implementiert in `packages/website-schema` (Zod 4, `src/site.ts`, `src/sections.ts`, `src/fact.ts`, `src/theme.ts`). Gespeichert in `site_versions.model`. Alle Objekte sind „strict“: unbekannte Felder (z. B. HTML aus einer KI-Antwort) werden abgelehnt.
+
+### 6.1 Fakten und Herkunft
 
 ```ts
 type Provenance =
-  | { source: 'imported'; importPageId: string; excerpt?: string }
-  | { source: 'user' }
-  | { source: 'ai_text' }          // nur für Fließtexte/Überschriften, die KI sprachlich überarbeitet hat
-  | { source: 'missing' };         // Angabe fehlt, muss vom Benutzer ergänzt werden
-
+  | { source: 'imported'; sourceUrl: string }   // wörtlich aus der importierten Seite (http/https)
+  | { source: 'user' }                           // vom Benutzer eingegeben oder bestätigt
+  | { source: 'missing' };                       // Angabe fehlt
 interface Fact<T> { value: T | null; provenance: Provenance; needsReview: boolean }
-// Regel: Fact-Felder dürfen nie provenance 'ai_text' haben.
-
-interface SiteModel {
-  schemaVersion: 1;
-  meta: {
-    language: 'de' | string;
-    siteName: string;
-    industry: 'club' | 'musician' | 'dj' | 'craft' | 'small_business' | 'other';
-    description?: string;
-  };
-  theme: {
-    colors: { primary: string; secondary: string; background: string; surface: string; text: string; accent: string };
-    fonts: { heading: FontId; body: FontId };   // nur aus kuratierter, lokal einbettbarer Liste
-    radius: 'none' | 'sm' | 'md' | 'lg';
-    layoutVariant: 'classic' | 'modern' | 'bold';
-  };
-  business: {
-    name: Fact<string>;
-    email?: Fact<string>; phone?: Fact<string>;
-    address?: Fact<{ street: string; postalCode: string; city: string; country?: string }>;
-    openingHours?: Fact<OpeningHours>;
-    legal: { imprint: Fact<string>; privacyPolicy: Fact<string> };  // nie generiert
-  };
-  navigation: { items: { label: string; pageId: string }[] };
-  pages: Page[];               // erste Seite = Startseite (slug '')
-  assets: AssetRef[];          // Verweise auf assets.id + Alt-Text
-}
-
-interface Page { id: string; slug: string; title: string; seo: { title: string; description?: string }; sections: Section[] }
-
-type Section =                      // diskriminierte Union über `type`, jede mit id + variant
-  | HeroSection | TextSection | ServicesSection | GallerySection | ContactSection
-  | OpeningHoursSection | EventsSection | SponsorsSection | TeamSection
-  | GigsSection | BookingRequestSection | ReferencesSection | CtaSection;
-// Faktenhaltige Unterfelder (Termine, Preise, Personen, Kontakt) sind Fact<…>.
 ```
 
-## 7. Änderungsoperationen (`ChangeOperation`, v1 – Entwurf)
+- Es gibt **keine** Herkunft „KI“ – ein erfundener Fakt ist im Modell nicht darstellbar.
+- `missing` ⇔ `value === null` (wird erzwungen).
+- `needsReview` markiert unsichere Funde (F-023).
+
+Faktenfelder: alle Felder von `business` (Name, E-Mail, Telefon, Adresse, Öffnungszeiten, Impressum, Datenschutz) sowie in Einträgen: Termine (Titel, Datum, Uhrzeit, Ort), Team (Name, Funktion), Leistungen (Preis), Auftritte (Datum, Ort, Stadt, Ticketlink).
+
+### 6.2 Aufbau
 
 ```ts
-type ChangeOperation =
-  | { op: 'theme.setColors'; colors: Partial<Theme['colors']> }
-  | { op: 'theme.setFonts'; fonts: Partial<Theme['fonts']> }
-  | { op: 'theme.setLayoutVariant'; variant: Theme['layoutVariant'] }
-  | { op: 'text.set'; path: TextPath; value: string }               // nur Textfelder, keine Facts
-  | { op: 'fact.set'; path: FactPath; value: unknown }              // nur aus Editor/Benutzer, provenance 'user'
-  | { op: 'section.add'; pageId: string; index: number; section: Section }
-  | { op: 'section.remove'; pageId: string; sectionId: string }
-  | { op: 'section.move'; pageId: string; sectionId: string; toIndex: number }
-  | { op: 'section.setVariant'; pageId: string; sectionId: string; variant: string }
-  | { op: 'asset.replace'; path: AssetPath; assetId: string }
-  | { op: 'page.add'; page: Page } | { op: 'page.remove'; pageId: string };
+interface SiteModel {
+  schemaVersion: 1;
+  meta: { language: 'de' | 'de-DE' | …; siteName; industry: Industry; description?; logoAssetId? };
+  theme: { colors: { primary; secondary; accent; background; surface; text };  // #rrggbb
+           fonts: { heading: FontId; body: FontId };                            // kuratierte Liste (OFL/System)
+           radius: 'none'|'sm'|'md'|'lg'; layoutVariant: 'classic'|'modern'|'bold' };
+  business: { name; email; phone; address; openingHours; legal: { imprint; privacyPolicy } };  // alles Fact<…>
+  navigation: { items: { label; pageId }[] };          // max. 12
+  pages: Page[];                                       // 1–20, erste Seite = Startseite (slug '')
+  assets: { id; kind: 'image'|'logo'; alt; width?; height? }[];
+}
+interface Page { id; slug; title; seo: { title; description? }; sections: Section[] }  // max. 30 Abschnitte
 ```
 
-- `applyChanges` ist rein und atomar: entweder alle Operationen gelingen und das Ergebnis validiert, oder es wird nichts geändert.
-- Die KI darf `fact.set` **nicht** erzeugen; `applyChanges` erhält dafür den Kontext `actor: 'user' | 'ai'` und lehnt ab.
-- Pfade (`TextPath` usw.) sind stabile IDs (Seiten-/Abschnitts-IDs + Feldname), keine Array-Indizes.
+### 6.3 Abschnittstypen (v1)
+
+| Typ | Varianten | Inhalte | Funktion |
+|---|---|---|---|
+| `hero` | centered, split, image-background | heading, subheading?, imageAssetId?, cta? | – |
+| `text` | plain, highlight | heading?, body | – |
+| `services` | cards, list | heading, intro?, items[title, description?, price?(Fakt)] | F-050 |
+| `gallery` | grid, masonry | heading?, items[assetId, alt, caption?] | F-049 |
+| `contact` | simple, split | heading, intro? – zeigt `business`-Kontakt | F-053 |
+| `openingHours` | table, compact | heading – zeigt `business.openingHours` | F-051 |
+| `events` | list, cards | heading, intro?, items[title, date, time?, location (Fakten), description?] | F-044 |
+| `team` | grid, list | heading, intro?, items[name, role (Fakten), bio?, photoAssetId?] | F-046 |
+| `gigs` | list, table | heading, items[date, venue, city?, ticketUrl? (Fakten)] | F-047 |
+| `cta` | banner, card | heading, body?, button | – |
+
+Noch nicht enthalten (spätere Erweiterung der Union, ohne Versionswechsel möglich): Sponsoren (F-045), Booking-Anfrage (F-048), Referenzprojekte (F-052).
+
+### 6.4 Validierung (`validateSite`)
+
+Fehler: Schemaverstöße, doppelte Kennungen (Seiten, Abschnitte site-weit, Einträge je Abschnitt, Assets), doppelte Seitenpfade, Startseitenpfad, Verweise auf unbekannte Seiten/Assets. Warnungen: Textkontrast unter 4,5:1 (`text` auf `background`/`surface`), fehlendes Impressum/Datenschutz.
+
+## 7. Änderungsoperationen (`ChangeOperation`, v1 – implementiert)
+
+| Operation | Wirkung | KI erlaubt |
+|---|---|---|
+| `text.set` (Ziel: site / page / navigation / section / item + Feld) | Textfeld setzen, `null` entfernt optionales Feld; nur Felder aus `SECTION_TEXT_FIELDS`/`ITEM_TEXT_FIELDS` | ja |
+| `fact.set` (Ziel: business-Feld / item-Faktenfeld) | Fakt setzen (Herkunft `user`), `null` = fehlend | **nein** |
+| `theme.setColors`, `theme.setFonts`, `theme.setLayoutVariant`, `theme.setRadius` | Design | ja |
+| `section.add`, `section.remove`, `section.move`, `section.setVariant` | Abschnitte | ja (`add` nur mit leeren Fakten) |
+| `item.add`, `item.remove`, `item.move` | Einträge in Listenabschnitten | ja (`add` nur mit leeren Fakten) |
+| `asset.replace` (Ziel: logo / section / item) | Bild tauschen, nur vorhandene Assets | ja |
+| `page.add` (optional mit Menüeintrag), `page.remove` | Seiten; Startseite nicht entfernbar | ja (`add` nur mit leeren Fakten) |
+
+`applyChanges(site, ops, { actor })` ist rein und atomar: Eingabe wird nie verändert; entweder gelingen alle Operationen und das Ergebnis besteht `validateSite`, oder es werden Fehler (mit `opIndex`) zurückgegeben. Ziele werden über stabile IDs adressiert, nicht über Array-Positionen.
 
 ## 8. Importergebnis (`ImportResult`)
 

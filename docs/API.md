@@ -11,21 +11,31 @@ interface AppError { code: string; message: string; details?: unknown }   // mes
 
 ## 2. Paket-Schnittstellen
 
-### 2.1 `@kiw/website-schema`
+### 2.1 `@kiw/website-schema` (implementiert)
 
 ```ts
-export const SiteModelSchema: z.ZodType<SiteModel>;
-export const ChangeOperationSchema: z.ZodType<ChangeOperation>;
+export const SiteModelSchema, SectionSchema, ChangeOperationSchema, ProvenanceSchema, ThemeSchema …  // Zod
 export const CURRENT_SCHEMA_VERSION = 1;
 
-validateSite(input: unknown): Result<SiteModel, ValidationIssue[]>
-  // Zod + Faktenregel (keine 'ai_text'-Herkunft in Fact-Feldern) + Referenzen (pageId, assetId) + Kontrastwarnungen
-applyChanges(site: SiteModel, ops: ChangeOperation[], ctx: { actor: 'user' | 'ai' }):
-  Result<SiteModel, ChangeError[]>          // rein, atomar; actor 'ai' darf kein fact.set
-migrateSite(input: unknown): Result<SiteModel, MigrationError>   // ältere schemaVersion -> aktuelle
-siteModelJsonSchema(): JSONSchema           // für Structured Outputs der KI
-sectionCatalog(): SectionDescriptor[]       // erlaubte Abschnittstypen + Varianten + Branchen-Empfehlungen
+type SiteValidationResult =
+  | { ok: true; value: SiteModel; warnings: ValidationIssue[] }
+  | { ok: false; errors: ValidationIssue[]; warnings: ValidationIssue[] };
+interface ValidationIssue { code: string; message: string /* deutsch */; path: (string|number)[] }
+
+validateSite(input: unknown): SiteValidationResult
+migrateSite(input: unknown): SiteValidationResult        // derzeit nur v1; unbekannte Version -> UNSUPPORTED_SCHEMA_VERSION
+applyChanges(site: SiteModel, ops: unknown[], ctx: { actor: 'user' | 'ai' }):
+  { ok: true; value: SiteModel; warnings } | { ok: false; errors: ChangeError[] }   // rein, atomar
+sectionCatalog(): SectionDescriptor[]                     // Typ, deutsche Bezeichnung, Varianten, empfohlene Branchen
+contrastRatio(a, b), readableTextOn(bg), relativeLuminance(hex)
+factSchema(valueSchema), missingFact(), userFact(value)
+SECTION_TEXT_FIELDS, ITEM_TEXT_FIELDS, ITEM_FACT_FIELDS     // erlaubte Felder je Typ (Editor/KI)
 ```
+
+Fehlercodes `validateSite`: `SCHEMA_INVALID`, `DUPLICATE_ID`, `DUPLICATE_SLUG`, `HOME_SLUG`, `UNKNOWN_PAGE`, `UNKNOWN_ASSET`; Warnungen `LOW_CONTRAST`, `LEGAL_MISSING`.
+Fehlercodes `applyChanges` zusätzlich: `INVALID_OPERATION`, `AI_FACT_FORBIDDEN`, `UNKNOWN_SECTION`, `UNKNOWN_ITEM`, `UNKNOWN_NAVIGATION`, `NOT_A_TEXT_FIELD`, `NOT_A_FACT_FIELD`, `NOT_A_LIST`, `NO_ASSET_FIELD`, `INDEX_OUT_OF_RANGE`, `HOME_PAGE_REQUIRED`, `REQUIRED_FIELD`, `UNKNOWN_FIELD`.
+
+Geplant für M4: `siteModelJsonSchema()` – JSON-Schema für Structured Outputs der Claude API (Kompatibilität der Zod-Ableitung mit den von der API unterstützten Schema-Merkmalen ist dort zu prüfen).
 
 ### 2.2 `@kiw/website-renderer`
 

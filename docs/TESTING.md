@@ -1,6 +1,6 @@
 # TESTING.md – Teststrategie
 
-> Status: Vitest eingerichtet (M1, `vitest.config.ts` im Wurzelverzeichnis). RLS-, E2E- und Exporttests folgen mit M3/M6.
+> Status: Vitest eingerichtet (M1, `vitest.config.ts` im Wurzelverzeichnis). `website-schema`: 45 Unit-Tests (Validierung, Faktenregel, `applyChanges`, Atomarität, Kontrast, Katalog). RLS-, E2E- und Exporttests folgen mit M3/M6.
 
 ## 1. Grundsätze
 
@@ -24,7 +24,7 @@
 ## 3. Testdaten
 
 - `tests/fixtures/sites/` – fiktive Beispielwebseiten (Verein, Musiker, DJ, Handwerk, Kleinunternehmen) als statische HTML-Dateien, eindeutig als fiktiv gekennzeichnet (z. B. Domain `example.test`, Telefonnummern aus reservierten Bereichen).
-- `tests/fixtures/models/` – handgeschriebene `SiteModel`-Dateien.
+- `tests/fixtures/models/` – handgeschriebene, fiktive `SiteModel`-Dateien (`verein`, `dj`, `handwerk`) – vorhanden.
 - `tests/fixtures/ai/` – aufgezeichnete, geprüfte KI-Antworten (auch absichtlich ungültige) für den KI-Test-Double.
 - Keine echten Personen- oder Unternehmensdaten.
 

@@ -5,7 +5,7 @@
 - **Priorität:** P0 = MVP-Pflicht · P1 = direkt nach MVP (Geschäft, Hosting) · P2 = später · P3 = Ausbaustufe Sprachsteuerung (in Architektur berücksichtigt)
 - **Meilenstein:** M1–M6 = MVP-Meilensteine (siehe `ROADMAP.md`); Ph6–Ph8 = spätere Phasen
 - **Status:** `offen` · `in Arbeit` · `Mock` (sichtbar gekennzeichnete Attrappe) · `erledigt` (alle Akzeptanzkriterien erfüllt, Tests grün)
-- Abhängigkeiten nennen Funktions-IDs oder Basisbausteine: **[Schema]** = `website-schema` v1, **[Renderer]** = `website-renderer` Grundgerüst, **[DB]** = Supabase-Grundschema mit RLS, **[Jobs]** = Inngest-Anbindung + `jobs`-Tabelle, **[AI]** = Claude-Anbindung in `packages/ai`.
+- Abhängigkeiten nennen Funktions-IDs oder Basisbausteine: **[Schema]** = `website-schema` v1 (✅ fertig seit 2026-12-07), **[Renderer]** = `website-renderer` Grundgerüst, **[DB]** = Supabase-Grundschema mit RLS, **[Jobs]** = Inngest-Anbindung + `jobs`-Tabelle, **[AI]** = Claude-Anbindung in `packages/ai`.
 
 ## Übersicht
 

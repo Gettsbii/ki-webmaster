@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "language": "de",
+    "siteName": "DJ Beispielklang (fiktiv)",
+    "industry": "dj",
+    "logoAssetId": "logo"
+  },
+  "theme": {
+    "colors": {
+      "primary": "#7c3aed",
+      "secondary": "#1f1b2e",
+      "accent": "#22d3ee",
+      "background": "#0f0d17",
+      "surface": "#1a1626",
+      "text": "#f5f3ff"
+    },
+    "fonts": {
+      "heading": "playfair-display",
+      "body": "inter"
+    },
+    "radius": "lg",
+    "layoutVariant": "bold"
+  },
+  "business": {
+    "name": {
+      "value": "DJ Beispielklang (fiktiv)",
+      "provenance": {
+        "source": "user"
+      },
+      "needsReview": false
+    },
+    "email": {
+      "value": "booking@beispielklang.example",
+      "provenance": {
+        "source": "user"
+      },
+      "needsReview": false
+    },
+    "phone": {
+      "value": null,
+      "provenance": {
+        "source": "missing"
+      },
+      "needsReview": false
+    },
+    "address": {
+      "value": null,
+      "provenance": {
+        "source": "missing"
+      },
+      "needsReview": false
+    },
+    "openingHours": {
+      "value": null,
+      "provenance": {
+        "source": "missing"
+      },
+      "needsReview": false
+    },
+    "legal": {
+      "imprint": {
+        "value": "Fiktives Impressum – nur für Testzwecke.",
+        "provenance": {
+          "source": "user"
+        },
+        "needsReview": false
+      },
+      "privacyPolicy": {
+        "value": null,
+        "provenance": {
+          "source": "missing"
+        },
+        "needsReview": false
+      }
+    }
+  },
+  "navigation": {
+    "items": [
+      {
+        "label": "Start",
+        "pageId": "home"
+      },
+      {
+        "label": "Gigs",
+        "pageId": "gigs"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Start",
+      "seo": {
+        "title": "Start"
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "variant": "split",
+          "heading": "House, Disco und Funk für Ihre Veranstaltung",
+          "imageAssetId": "pult",
+          "cta": {
+            "label": "Termine ansehen",
+            "target": {
+              "kind": "page",
+              "pageId": "gigs"
+            }
+          }
+        },
+        {
+          "id": "pakete",
+          "type": "services",
+          "variant": "cards",
+          "heading": "Pakete",
+          "items": [
+            {
+              "id": "hochzeit",
+              "title": "Hochzeit",
+              "description": "Musik vom Empfang bis spät in die Nacht.",
+              "price": {
+                "value": "ab 900 € (Testwert)",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              }
+            },
+            {
+              "id": "club",
+              "title": "Clubabend",
+              "description": "Set von 3 bis 5 Stunden."
+            }
+          ]
+        },
+        {
+          "id": "galerie",
+          "type": "gallery",
+          "variant": "grid",
+          "heading": "Eindrücke",
+          "items": [
+            {
+              "id": "bild-1",
+              "assetId": "pult",
+              "alt": "DJ-Pult mit Lichtern (Beispielbild)"
+            },
+            {
+              "id": "bild-2",
+              "assetId": "publikum",
+              "alt": "Tanzendes Publikum (Beispielbild)",
+              "caption": "Testbild"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gigs",
+      "slug": "gigs",
+      "title": "Gigs",
+      "seo": {
+        "title": "Gigs"
+      },
+      "sections": [
+        {
+          "id": "auftritte",
+          "type": "gigs",
+          "variant": "table",
+          "heading": "Kommende Auftritte",
+          "items": [
+            {
+              "id": "gig-1",
+              "date": {
+                "value": "2027-02-14",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "venue": {
+                "value": "Club Beispiel (fiktiv)",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "city": {
+                "value": "Musterstadt",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              }
+            },
+            {
+              "id": "gig-2",
+              "date": {
+                "value": "2027-04-30",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "venue": {
+                "value": "Stadtfest Musterstadt (fiktiv)",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "ticketUrl": {
+                "value": "https://tickets.example/stadtfest",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "booking",
+          "type": "contact",
+          "variant": "split",
+          "heading": "Booking",
+          "intro": "Schreiben Sie mir für Anfragen."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "logo",
+      "kind": "logo",
+      "alt": "Logo DJ Beispielklang"
+    },
+    {
+      "id": "pult",
+      "kind": "image",
+      "alt": "DJ-Pult mit Lichtern (Beispielbild)"
+    },
+    {
+      "id": "publikum",
+      "kind": "image",
+      "alt": "Tanzendes Publikum (Beispielbild)"
+    }
+  ]
+}

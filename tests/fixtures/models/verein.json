@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "language": "de",
+    "siteName": "TSV Musterstadt 1900 e. V. (fiktiv)",
+    "industry": "club",
+    "description": "Fiktiver Sportverein für Testzwecke."
+  },
+  "theme": {
+    "colors": {
+      "primary": "#0b5d3b",
+      "secondary": "#e8f3ee",
+      "accent": "#f2b705",
+      "background": "#ffffff",
+      "surface": "#f6f8f7",
+      "text": "#1a1a1a"
+    },
+    "fonts": {
+      "heading": "work-sans",
+      "body": "source-sans-3"
+    },
+    "radius": "md",
+    "layoutVariant": "classic"
+  },
+  "business": {
+    "name": {
+      "value": "TSV Musterstadt 1900 e. V. (fiktiv)",
+      "provenance": {
+        "source": "user"
+      },
+      "needsReview": false
+    },
+    "email": {
+      "value": "info@tsv-musterstadt.example",
+      "provenance": {
+        "source": "imported",
+        "sourceUrl": "https://tsv-musterstadt.example/kontakt"
+      },
+      "needsReview": false
+    },
+    "phone": {
+      "value": null,
+      "provenance": {
+        "source": "missing"
+      },
+      "needsReview": false
+    },
+    "address": {
+      "value": {
+        "street": "Sportplatzweg 1",
+        "postalCode": "00000",
+        "city": "Musterstadt"
+      },
+      "provenance": {
+        "source": "user"
+      },
+      "needsReview": false
+    },
+    "openingHours": {
+      "value": null,
+      "provenance": {
+        "source": "missing"
+      },
+      "needsReview": false
+    },
+    "legal": {
+      "imprint": {
+        "value": null,
+        "provenance": {
+          "source": "missing"
+        },
+        "needsReview": false
+      },
+      "privacyPolicy": {
+        "value": null,
+        "provenance": {
+          "source": "missing"
+        },
+        "needsReview": false
+      }
+    }
+  },
+  "navigation": {
+    "items": [
+      {
+        "label": "Start",
+        "pageId": "home"
+      },
+      {
+        "label": "Vorstand",
+        "pageId": "vorstand"
+      },
+      {
+        "label": "Kontakt",
+        "pageId": "kontakt"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Willkommen",
+      "seo": {
+        "title": "Willkommen",
+        "description": "Fiktiver Sportverein für Testzwecke."
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "variant": "image-background",
+          "heading": "Sport für alle Generationen",
+          "subheading": "Fußball, Turnen und Tischtennis in Musterstadt – fiktiver Beispielverein.",
+          "imageAssetId": "vereinsheim",
+          "cta": {
+            "label": "Kontakt aufnehmen",
+            "target": {
+              "kind": "page",
+              "pageId": "kontakt"
+            }
+          }
+        },
+        {
+          "id": "ueber-uns",
+          "type": "text",
+          "variant": "plain",
+          "heading": "Über uns",
+          "body": "Dieser Verein ist frei erfunden und dient nur als Testdatensatz.\n\nEr zeigt, wie ein Verein mit Terminen und Vorstand dargestellt wird."
+        },
+        {
+          "id": "termine",
+          "type": "events",
+          "variant": "list",
+          "heading": "Nächste Termine",
+          "items": [
+            {
+              "id": "sommerfest",
+              "title": {
+                "value": "Sommerfest (Testtermin)",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "date": {
+                "value": "2027-07-03",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "time": {
+                "value": "14:00",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "location": {
+                "value": "Vereinsgelände",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "description": "Fiktiver Termin für Tests."
+            },
+            {
+              "id": "jhv",
+              "title": {
+                "value": "Jahreshauptversammlung (Testtermin)",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "date": {
+                "value": "2027-03-12",
+                "provenance": {
+                  "source": "imported",
+                  "sourceUrl": "https://tsv-musterstadt.example/termine"
+                },
+                "needsReview": true
+              },
+              "location": {
+                "value": null,
+                "provenance": {
+                  "source": "missing"
+                },
+                "needsReview": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mitmachen",
+          "type": "cta",
+          "variant": "banner",
+          "heading": "Mitglied werden",
+          "body": "Probetraining ist jederzeit möglich.",
+          "button": {
+            "label": "Zum Kontakt",
+            "target": {
+              "kind": "page",
+              "pageId": "kontakt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vorstand",
+      "slug": "vorstand",
+      "title": "Vorstand",
+      "seo": {
+        "title": "Vorstand"
+      },
+      "sections": [
+        {
+          "id": "team",
+          "type": "team",
+          "variant": "grid",
+          "heading": "Unser Vorstand",
+          "items": [
+            {
+              "id": "vorsitz",
+              "name": {
+                "value": "Erika Beispiel (fiktiv)",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "role": {
+                "value": "1. Vorsitzende",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              }
+            },
+            {
+              "id": "kasse",
+              "name": {
+                "value": "Max Muster (fiktiv)",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "role": {
+                "value": "Kassenwart",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              },
+              "bio": "Kümmert sich um die Finanzen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kontakt",
+      "slug": "kontakt",
+      "title": "Kontakt",
+      "seo": {
+        "title": "Kontakt"
+      },
+      "sections": [
+        {
+          "id": "kontakt",
+          "type": "contact",
+          "variant": "simple",
+          "heading": "So erreichen Sie uns"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "vereinsheim",
+      "kind": "image",
+      "alt": "Vereinsheim mit Sportplatz (Beispielbild)",
+      "width": 1600,
+      "height": 900
+    }
+  ]
+}

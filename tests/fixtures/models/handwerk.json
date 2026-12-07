@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "language": "de",
+    "siteName": "Tischlerei Muster (fiktiv)",
+    "industry": "craft",
+    "description": "Fiktive Tischlerei für Testzwecke."
+  },
+  "theme": {
+    "colors": {
+      "primary": "#8a4b1f",
+      "secondary": "#f4ece4",
+      "accent": "#2f6f4f",
+      "background": "#fffdf9",
+      "surface": "#f7f1ea",
+      "text": "#2b2118"
+    },
+    "fonts": {
+      "heading": "merriweather",
+      "body": "system-sans"
+    },
+    "radius": "sm",
+    "layoutVariant": "modern"
+  },
+  "business": {
+    "name": {
+      "value": "Tischlerei Muster (fiktiv)",
+      "provenance": {
+        "source": "user"
+      },
+      "needsReview": false
+    },
+    "email": {
+      "value": "info@tischlerei-muster.example",
+      "provenance": {
+        "source": "user"
+      },
+      "needsReview": false
+    },
+    "phone": {
+      "value": "0000 000000",
+      "provenance": {
+        "source": "user"
+      },
+      "needsReview": false
+    },
+    "address": {
+      "value": {
+        "street": "Werkstattstraße 5",
+        "postalCode": "00000",
+        "city": "Musterstadt",
+        "country": "Deutschland"
+      },
+      "provenance": {
+        "source": "user"
+      },
+      "needsReview": false
+    },
+    "openingHours": {
+      "value": {
+        "regular": [
+          {
+            "day": "mon",
+            "opens": "07:30",
+            "closes": "16:30"
+          },
+          {
+            "day": "tue",
+            "opens": "07:30",
+            "closes": "16:30"
+          },
+          {
+            "day": "wed",
+            "opens": "07:30",
+            "closes": "16:30"
+          },
+          {
+            "day": "thu",
+            "opens": "07:30",
+            "closes": "16:30"
+          },
+          {
+            "day": "fri",
+            "opens": "07:30",
+            "closes": "13:00"
+          }
+        ],
+        "notes": ["Termine nach Vereinbarung"]
+      },
+      "provenance": {
+        "source": "user"
+      },
+      "needsReview": false
+    },
+    "legal": {
+      "imprint": {
+        "value": "Fiktives Impressum – nur für Testzwecke.",
+        "provenance": {
+          "source": "user"
+        },
+        "needsReview": false
+      },
+      "privacyPolicy": {
+        "value": "Fiktive Datenschutzerklärung – nur für Testzwecke.",
+        "provenance": {
+          "source": "user"
+        },
+        "needsReview": false
+      }
+    }
+  },
+  "navigation": {
+    "items": [
+      {
+        "label": "Start",
+        "pageId": "home"
+      },
+      {
+        "label": "Leistungen",
+        "pageId": "leistungen"
+      },
+      {
+        "label": "Kontakt",
+        "pageId": "kontakt"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Start",
+      "seo": {
+        "title": "Start"
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "variant": "centered",
+          "heading": "Möbel nach Maß aus Musterstadt",
+          "subheading": "Fiktiver Handwerksbetrieb für Testzwecke.",
+          "cta": {
+            "label": "Leistungen ansehen",
+            "target": {
+              "kind": "page",
+              "pageId": "leistungen"
+            }
+          }
+        },
+        {
+          "id": "referenzen",
+          "type": "gallery",
+          "variant": "masonry",
+          "heading": "Referenzen",
+          "items": [
+            {
+              "id": "kueche",
+              "assetId": "kueche",
+              "alt": "Einbauküche aus Eiche (Beispielbild)"
+            }
+          ]
+        },
+        {
+          "id": "zeiten",
+          "type": "openingHours",
+          "variant": "table",
+          "heading": "Öffnungszeiten"
+        }
+      ]
+    },
+    {
+      "id": "leistungen",
+      "slug": "leistungen",
+      "title": "Leistungen",
+      "seo": {
+        "title": "Leistungen"
+      },
+      "sections": [
+        {
+          "id": "leistungen",
+          "type": "services",
+          "variant": "list",
+          "heading": "Unsere Leistungen",
+          "intro": "Alles aus einer Hand.",
+          "items": [
+            {
+              "id": "moebel",
+              "title": "Möbelbau",
+              "description": "Schränke, Tische und Regale nach Maß."
+            },
+            {
+              "id": "innenausbau",
+              "title": "Innenausbau"
+            },
+            {
+              "id": "reparatur",
+              "title": "Reparaturen",
+              "price": {
+                "value": "nach Aufwand",
+                "provenance": {
+                  "source": "user"
+                },
+                "needsReview": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kontakt",
+      "slug": "kontakt",
+      "title": "Kontakt",
+      "seo": {
+        "title": "Kontakt"
+      },
+      "sections": [
+        {
+          "id": "kontakt",
+          "type": "contact",
+          "variant": "split",
+          "heading": "Kontakt"
+        },
+        {
+          "id": "anfahrt",
+          "type": "text",
+          "variant": "highlight",
+          "heading": "Anfahrt",
+          "body": "Parkplätze direkt vor der Werkstatt."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "kueche",
+      "kind": "image",
+      "alt": "Einbauküche aus Eiche (Beispielbild)",
+      "width": 1200,
+      "height": 800
+    }
+  ]
+}
