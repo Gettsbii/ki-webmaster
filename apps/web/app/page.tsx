@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { DeviceFrame } from "@/components/preview/device-frame";
-import { StructurePreview } from "@/components/preview/structure-preview";
+import { SiteFrame } from "@/components/preview/site-frame";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { UrlForm } from "@/components/url-form";
@@ -82,32 +82,58 @@ export default function HomePage() {
   return (
     <>
       <section className="relative overflow-hidden border-b">
-        <div
-          aria-hidden
-          className="-z-10 absolute inset-0 bg-[radial-gradient(60rem_30rem_at_70%_-10%,color-mix(in_oklab,var(--primary)_18%,transparent),transparent)]"
-        />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
-          <div className="space-y-6" id="start">
-            <Badge variant="secondary">Früher Entwicklungsstand · Demo</Badge>
-            <h1 className="text-balance font-bold text-4xl tracking-tight sm:text-5xl">
-              Aus Ihrer alten Webseite wird eine moderne.
+        <div aria-hidden className="-z-10 absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(70rem_36rem_at_75%_-15%,color-mix(in_oklab,var(--primary)_22%,transparent),transparent)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
+        </div>
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-16 pb-20 lg:grid-cols-[1fr_1.05fr] lg:pt-24 lg:pb-28">
+          <div className="space-y-7" id="start">
+            <Badge variant="outline" className="gap-1.5 rounded-full bg-background/70 px-3 py-1 backdrop-blur">
+              <Sparkles className="size-3.5 text-primary" aria-hidden />
+              Früher Entwicklungsstand · Demo
+            </Badge>
+            <h1 className="text-balance font-bold text-4xl leading-[1.05] tracking-tight sm:text-6xl">
+              Aus Ihrer alten Webseite wird eine{" "}
+              <span className="bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent">moderne</span>
+              .
             </h1>
-            <p className="max-w-xl text-lg text-muted-foreground">
+            <p className="max-w-xl text-lg text-muted-foreground sm:text-xl">
               Adresse eingeben, modernen Entwurf erhalten, anpassen und als eigenständige Webseite exportieren. Später
               pflegen Sie Ihre Seite einfach per Sprache.
             </p>
             <UrlForm />
-            <p className="text-muted-foreground text-sm">
-              Hinweis: Import und KI-Entwurf sind noch in Entwicklung. Der Ablauf zeigt bis dahin fiktive
-              Beispielseiten.
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground text-sm">
+              {["Keine erfundenen Angaben", "Export als eigene Webseite", "Für Vereine, Musiker & Betriebe"].map(
+                (t) => (
+                  <li key={t} className="flex items-center gap-1.5">
+                    <ShieldCheck className="size-4 text-primary" aria-hidden />
+                    {t}
+                  </li>
+                ),
+              )}
+            </ul>
+            <p className="text-muted-foreground text-xs">
+              Hinweis: Der Import ist noch in Entwicklung. Bis dahin zeigt der Ablauf fiktive Beispielseiten.
             </p>
           </div>
-          <figure className="hidden h-[460px] lg:block" aria-label="Beispiel einer erzeugten Webseite (fiktiv)">
-            <DeviceFrame device="desktop" address="tsv-musterstadt.example">
-              <div className="pointer-events-none origin-top-left scale-[0.7]" style={{ width: "142.857%" }} inert>
-                <StructurePreview site={example} />
-              </div>
-            </DeviceFrame>
+          <figure
+            className="relative hidden h-[520px] lg:block"
+            aria-label="Beispiel einer erzeugten Webseite (fiktiv)"
+          >
+            <div
+              aria-hidden
+              className="-inset-6 absolute rounded-[2rem] bg-gradient-to-br from-primary/25 via-violet-400/10 to-transparent blur-2xl"
+            />
+            <div className="relative h-full">
+              <DeviceFrame device="desktop" address="tsv-musterstadt.example">
+                <div className="pointer-events-none h-[166.667%] w-[166.667%] origin-top-left scale-[0.6]" inert>
+                  <SiteFrame site={example} interactive={false} title="Beispielseite (fiktiv)" />
+                </div>
+              </DeviceFrame>
+            </div>
+            <figcaption className="-bottom-4 absolute left-6 rounded-full border bg-background px-3 py-1 text-muted-foreground text-xs shadow-sm">
+              Erzeugt mit dem KI-Webmaster-Renderer · Beispielverein (fiktiv)
+            </figcaption>
           </figure>
         </div>
       </section>

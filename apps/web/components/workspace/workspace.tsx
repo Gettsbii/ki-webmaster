@@ -11,7 +11,7 @@ import { type FixtureName, loadFixture } from "@kiw/website-schema/fixtures";
 import { Check } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { type Device, DeviceFrame, DeviceSwitcher } from "@/components/preview/device-frame";
-import { StructurePreview } from "@/components/preview/structure-preview";
+import { SiteFrame } from "@/components/preview/site-frame";
 import { cn } from "@/lib/utils";
 import { DemoBadge } from "./demo-badge";
 import { DraftPanel } from "./draft-panel";
@@ -154,14 +154,14 @@ export function Workspace({ sourceUrl, hostname }: { sourceUrl: string; hostname
         <section aria-label="Vorschau" className="flex min-h-[70vh] flex-col bg-muted/40 p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-muted-foreground text-xs">
-              Strukturvorschau aus dem Webseitenmodell · das endgültige Design entsteht mit dem Renderer
+              So sieht Ihre neue Webseite aus · Links in der Vorschau wechseln die Seite
             </p>
             <DeviceSwitcher value={device} onChange={setDevice} />
           </div>
           <div className="flex-1">
             {showPreview ? (
               <DeviceFrame device={device} address={`${hostname} (Vorschau)`}>
-                <StructurePreview site={site} {...(pageId ? { pageId } : {})} onNavigate={setPageId} />
+                <SiteFrame site={site} pageId={pageId} onNavigate={setPageId} />
               </DeviceFrame>
             ) : (
               <div className="grid h-full place-items-center rounded-xl border border-dashed bg-background/60 p-8 text-center text-muted-foreground text-sm">

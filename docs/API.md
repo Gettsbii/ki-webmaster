@@ -46,9 +46,10 @@ interface RenderOptions {
   assetResolver: (assetId: string) => { path: string; body?: Uint8Array } ;
   baseUrl?: string;                    // für sitemap.xml/canonical, optional
 }
-renderSite(site: SiteModel, opts: RenderOptions): StaticFile[]
-renderPage(site: SiteModel, pageId: string, opts: RenderOptions): StaticFile   // für Vorschau einzelner Seiten
-verifyStaticSite(files: StaticFile[], opts?: { forbiddenHosts: string[] }): ExportCheckReport
+// Implementiert 2026-12-07 (assetResolver optional, liefert { src } oder null → gestalteter Platzhalter):
+renderSite(site: SiteModel, opts: RenderOptions): StaticFile[]   // index.html, <slug>.html, impressum.html, datenschutz.html, styles.css
+renderPreviewDocument(site: SiteModel, pageId: string, opts: RenderOptions): string   // ein Dokument mit eingebettetem CSS für den Vorschau-iframe
+verifyStaticSite(files: StaticFile[]): ExportCheckReport   // Startseite, Titel, keine Skripte, keine Fremdressourcen, interne Links
 interface ExportCheckReport { ok: boolean; errors: CheckIssue[]; warnings: CheckIssue[] }
 ```
 

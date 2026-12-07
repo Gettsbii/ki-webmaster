@@ -1,0 +1,14 @@
+{
+  "name": "@kiw/website-renderer",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@kiw/website-schema": "workspace:*"
+  }
+}

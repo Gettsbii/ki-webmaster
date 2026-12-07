@@ -9,7 +9,7 @@
 
 ## Übersicht
 
-**Stand App-Rahmen (2026-12-07):** Der Arbeitsbereich `/arbeitsbereich` zeigt den Gesamtablauf. „in Arbeit“ = Oberfläche vorhanden und funktionsfähig, aber ohne Speicherung bzw. noch mit Strukturvorschau statt Renderer. „Mock“ = sichtbar als Demo gekennzeichnete Simulation (Import-Fortschritt, Beispielseite statt KI-Entwurf).
+**Stand App-Rahmen (2026-12-07):** Der Arbeitsbereich `/arbeitsbereich` zeigt den Gesamtablauf. „in Arbeit“ = Oberfläche vorhanden und funktionsfähig, aber ohne Speicherung. Seit 2026-12-07 zeigt die Vorschau die echte Renderer-Ausgabe; Renderer-Abschnitte sind „in Arbeit“, bis echte Bilder und selbst gehostete Schriften angebunden sind. „Mock“ = sichtbar als Demo gekennzeichnete Simulation (Import-Fortschritt, Beispielseite statt KI-Entwurf).
 
 
 | ID | Funktion | Prio | MS | Abhängig von | Status |
@@ -42,7 +42,7 @@
 | F-026 | Branchenspezifische Seitenstruktur | P0 | M4 | F-021, F-025 | offen |
 | F-027 | Automatischer Designvorschlag | P0 | M4 | F-025 | offen |
 | F-028 | Inhalte in Komponenten überführen | P0 | M4 | F-025, [Renderer] | offen |
-| F-029 | Responsive Vorschau erzeugen | P0 | M2 | [Renderer] | offen |
+| F-029 | Responsive Vorschau erzeugen | P0 | M2 | [Renderer] | in Arbeit |
 | F-030 | Generierungskosten erfassen | P0 | M4 | [AI] | offen |
 | F-031 | Generierung wiederholen (Kontingent) | P1 | M4 | F-025, F-072 | offen |
 | F-032 | KI-Ausgaben per Schema validieren | P0 | M4 | [Schema], [AI] | offen |
@@ -57,14 +57,14 @@
 | F-041 | KI-Änderung vor Übernahme prüfen | P0 | M5 | F-040 | offen |
 | F-042 | Änderungen rückgängig machen | P0 | M5 | F-014 | in Arbeit |
 | F-043 | Mobil-/Tablet-/Desktop-Vorschau | P0 | M2 | F-029 | in Arbeit |
-| F-044 | Vereinsveranstaltungen | P1 | M2/M4 | [Renderer] | offen |
+| F-044 | Vereinsveranstaltungen | P1 | M2/M4 | [Renderer] | in Arbeit |
 | F-045 | Sponsoren | P2 | Ph6 | [Renderer] | offen |
-| F-046 | Mitglieder-/Teamdarstellung | P1 | M2/M4 | [Renderer] | offen |
-| F-047 | Musiker-/DJ-Auftritte | P1 | M2/M4 | [Renderer] | offen |
+| F-046 | Mitglieder-/Teamdarstellung | P1 | M2/M4 | [Renderer] | in Arbeit |
+| F-047 | Musiker-/DJ-Auftritte | P1 | M2/M4 | [Renderer] | in Arbeit |
 | F-048 | Booking-Anfrage | P2 | Ph7 | [Renderer], Formularversand | offen |
-| F-049 | Bildergalerie | P0 | M2 | [Renderer] | offen |
-| F-050 | Leistungen und Produkte | P0 | M2 | [Renderer] | offen |
-| F-051 | Öffnungszeiten | P0 | M2 | [Renderer] | offen |
+| F-049 | Bildergalerie | P0 | M2 | [Renderer] | in Arbeit |
+| F-050 | Leistungen und Produkte | P0 | M2 | [Renderer] | in Arbeit |
+| F-051 | Öffnungszeiten | P0 | M2 | [Renderer] | in Arbeit |
 | F-052 | Referenzprojekte | P2 | Ph6 | [Renderer] | offen |
 | F-053 | Kontaktinformationen | P0 | M2 | [Renderer] | offen |
 | F-054 | Kostenlos/gekauft unterscheiden | P1 | Ph6 | F-009 | offen |

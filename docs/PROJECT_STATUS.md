@@ -9,15 +9,16 @@
 - Monorepo-Grundgerüst lauffähig:
   - pnpm-Workspaces, TypeScript 7 strict (`tsconfig.base.json`), Vitest 5, Biome 2 (Lint + Format).
   - `apps/web`: Next.js 16.5, React 19.3, Tailwind CSS 4.3, shadcn/ui (Button, Card, Badge, Alert). Seiten: Startseite, `/projekte` (sichtbar als „In Entwicklung“ gekennzeichnet, keine Attrappe), 404-Seite, Fehlerseite. Deutsch, Sprunglink „Zum Inhalt“.
-  - `pnpm typecheck`, `pnpm lint`, `pnpm test` (57 Tests), `pnpm build` sind grün.
+  - `pnpm typecheck`, `pnpm lint`, `pnpm test` (67 Tests), `pnpm build` sind grün.
 - `packages/website-schema` v1 implementiert: Zod-Schemas für `SiteModel` (10 Abschnittstypen, Fakten mit Herkunft, Theme mit kuratierten Schriften), `validateSite`, `applyChanges` (16 Operationen, atomar, Faktenregel für KI), `migrateSite`, `sectionCatalog`, Kontrastberechnung. 45 Unit-Tests.
 - Drei fiktive Modell-Fixtures unter `packages/website-schema/fixtures/` (Verein, DJ, Handwerk), importierbar über `@kiw/website-schema/fixtures`.
-- **App-Rahmen (ADR-016):** Landingpage mit geprüfter URL-Eingabe; Arbeitsbereich `/arbeitsbereich` mit Schritten Import → Entwurf → Bearbeiten → Export, Vorschau-Frame (Mobil/Tablet/Desktop, Seitennavigation). Import-Fortschritt und KI-Entwurf sind sichtbar als Demo gekennzeichnet; Bearbeiten (Farben, Schriften, Ecken, Texte, Rückgängig) läuft echt über `applyChanges`, ohne Speicherung. Vorschau ist eine Übergangs-Strukturvorschau bis zum Renderer. Screenshots: Projektdateien `vorschau/`.
+- **App-Rahmen (ADR-016):** Landingpage mit geprüfter URL-Eingabe; Arbeitsbereich `/arbeitsbereich` mit Schritten Import → Entwurf → Bearbeiten → Export, Vorschau-Frame (Mobil/Tablet/Desktop, Seitennavigation). Import-Fortschritt und KI-Entwurf sind sichtbar als Demo gekennzeichnet; Bearbeiten (Farben, Schriften, Ecken, Texte, Rückgängig) läuft echt über `applyChanges`, ohne Speicherung. Vorschau zeigt seit 2026-12-07 die echte Renderer-Ausgabe. Screenshots: Projektdateien `vorschau/`.
 - Übrige Pakete unter `packages/` enthalten weiterhin nur ihre README.
 - Alle Funktionen F-001–F-084: Status `offen` (Schritt 1 ist Infrastruktur, keine Backlog-Funktion).
 
 ## Zuletzt abgeschlossen
 
+- `website-renderer` (ADR-018): alle 10 Abschnittstypen mit Varianten, Theme → CSS, Rechtstexte als eigene Seiten, Exportprüfung; 10 Tests. Arbeitsbereich und Startseite zeigen die echte Renderer-Ausgabe im iframe. Startseite optisch überarbeitet.
 - Klickbare Vorschau als privates Claude-Artefakt „KI-Webmaster – Vorschau“ (ADR-017): `pnpm --filter @kiw/web build:preview`, danach neu veröffentlichen. Commits bleiben lokal, bis Jens einen Stand freigibt.
 - App-Rahmen (ROADMAP M1b).
 - Entwicklungsschritt 2: `website-schema` v1 (ROADMAP M2, Punkt 1).
@@ -35,9 +36,9 @@
 
 ## Nächste konkrete Schritte
 
-1. **`website-renderer` Grundversion (M2), danach Strukturvorschau durch Renderer-iframe ersetzen:** HTML-Builder mit Escaping, Theme → CSS (lokale Schriften), Abschnitte Hero, Text, Leistungen, Galerie, Öffnungszeiten, Kontakt, CTA, Fußzeile mit Impressum-/Datenschutz-Verweis; Skript `pnpm render:fixture <name>`; Snapshot-Tests. Fertig, wenn eine Fixture-Seite lokal ohne App im Browser läuft.
-2. **Branchenabschnitte im Renderer (M2):** Veranstaltungen (F-044), Team (F-046), Auftritte (F-047).
-3. **Vorschau in der App (M2):** Vorschauseite mit Mobil/Tablet/Desktop auf Basis der Fixtures (F-029, F-043).
+1. **Echte Generierung (wartet auf Jens' Entscheidung):** Variante A: KI-Entwurf direkt im Vorschau-Artefakt über Claude (`sample`-Fähigkeit), Inhalte der alten Seite vorerst per Einfügen. Variante B: Test-App auf Vercel mit echtem URL-Import (crawler) und Anthropic-API (Konto und Schlüssel von Jens nötig).
+2. Bearbeiten erweitern (Abschnitte hinzufügen/verschieben, Texte aller Abschnitte), Layoutvariante wählbar.
+3. ZIP-Export mit `renderSite` + `verifyStaticSite` (im Artefakt über die `downloads`-Fähigkeit möglich).
 
 ## Hinweise für die nächste Sitzung
 
