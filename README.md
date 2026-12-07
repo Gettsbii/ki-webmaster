@@ -26,6 +26,8 @@ packages/deployment/       Hosting (Phase 7)
 supabase/  tests/  scripts/  docs/
 ```
 
+**Lokal mit Abruf per Adresse und Claude starten:** [`docs/LOKAL_STARTEN.md`](docs/LOKAL_STARTEN.md)
+
 ## Voraussetzungen
 
 Node.js ≥ 22.12, pnpm 10; ab Meilenstein M3 zusätzlich Docker (lokale Supabase).

@@ -1,19 +1,9 @@
 "use client";
 
-import {
-  assembleDraft,
-  type CompleteFn,
-  type ConversionReport,
-  createPlan,
-  type DraftPage,
-  draftToSiteModel,
-  extractBusiness,
-  generatePage,
-  type SitePlan,
-} from "@kiw/ai";
+import { assembleDraft, type ConversionReport, type DraftPage, draftToSiteModel, type SitePlan } from "@kiw/ai";
 import { type SiteModel, validateSite } from "@kiw/website-schema";
 import { useCallback, useRef, useState } from "react";
-import { getSample, sampleComplete } from "@/lib/claude-sample";
+import { type AiEngine, connectEngine, type ImportedSite, isArtifactRuntime } from "@/lib/ai-engine";
 
 export type TaskStatus = "pending" | "running" | "done" | "failed" | "skipped";
 export interface Task {
@@ -23,7 +13,7 @@ export interface Task {
   detail?: string;
 }
 
-export type Phase = "input" | "planning" | "plan" | "building" | "done";
+export type Phase = "input" | "importing" | "planning" | "plan" | "building" | "done";
 
 /**
  * Steuert die sichtbare, mehrstufige KI-Erstellung:
@@ -47,15 +37,16 @@ export function useGeneration({
   const [included, setIncluded] = useState<boolean[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [partialSite, setPartialSite] = useState<SiteModel | null>(null);
-  const complete = useRef<CompleteFn | null>(null);
+  const [imported, setImported] = useState<ImportedSite | null>(null);
+  /** Mit eigenem Server kann die Adresse automatisch gelesen werden; im Artefakt wird Text eingefügt. */
+  const [canImport] = useState(() => !isArtifactRuntime());
+  const engine = useRef<AiEngine | null>(null);
   const sourceText = useRef("");
 
-  const connect = useCallback(async (): Promise<CompleteFn | null> => {
-    if (complete.current) return complete.current;
-    const sample = await getSample();
-    if (!sample) return null;
-    complete.current = sampleComplete(sample, setChars);
-    return complete.current;
+  const connect = useCallback(async (): Promise<AiEngine | null> => {
+    if (engine.current) return engine.current;
+    engine.current = await connectEngine(setChars);
+    return engine.current;
   }, []);
 
   const startPlan = useCallback(
@@ -72,7 +63,7 @@ export function useGeneration({
         setPhase("input");
         return;
       }
-      const result = await createPlan({ sourceUrl, sourceText: text, instructions }, fn);
+      const result = await fn.createPlan({ sourceUrl, sourceText: text, instructions });
       if (!result.ok) {
         setError(result.error.message);
         setPhase("input");
@@ -85,13 +76,34 @@ export function useGeneration({
     [connect, sourceUrl, instructions],
   );
 
+  /** Liest die alte Webseite über den Server (bis zu 5 Seiten) und erstellt danach direkt den Plan. */
+  const startImport = useCallback(async () => {
+    setError(null);
+    setPhase("importing");
+    setImported(null);
+    const fn = await connect();
+    if (!fn?.importSite) {
+      setError("Der automatische Abruf ist hier nicht verfügbar. Bitte den Text der Seite einfügen.");
+      setPhase("input");
+      return;
+    }
+    const result = await fn.importSite(sourceUrl);
+    if (!result.ok) {
+      setError(result.error.message);
+      setPhase("input");
+      return;
+    }
+    setImported(result.value);
+    await startPlan(result.value.combinedText);
+  }, [connect, sourceUrl, startPlan]);
+
   const togglePage = useCallback((index: number) => {
     if (index === 0) return; // Startseite ist Pflicht
     setIncluded((list) => list.map((v, i) => (i === index ? !v : v)));
   }, []);
 
   const build = useCallback(async () => {
-    const fn = complete.current;
+    const fn = engine.current;
     if (!plan || !fn) return;
     const input = { sourceUrl, sourceText: sourceText.current, instructions };
     const chosen: SitePlan = { ...plan, pages: plan.pages.filter((_, i) => included[i]) };
@@ -115,7 +127,7 @@ export function useGeneration({
 
     update("business", "running");
     setChars(0);
-    const business = await extractBusiness(input, fn);
+    const business = await fn.extractBusiness(input);
     update("business", business.ok ? "done" : "failed", business.ok ? undefined : business.error.message);
     const businessValue = business.ok ? business.value : null;
 
@@ -123,7 +135,7 @@ export function useGeneration({
     for (let i = 0; i < chosen.pages.length; i++) {
       update(`page-${i}`, "running");
       setChars(0);
-      const page = await generatePage(input, chosen, i, fn);
+      const page = await fn.generatePage(input, chosen, i);
       if (page.ok) {
         // Die erste Seite ist immer die Startseite.
         pages.push(i === 0 ? { ...page.value, slug: "" } : page.value);
@@ -171,6 +183,7 @@ export function useGeneration({
   const reset = useCallback(() => {
     setPhase("input");
     setPlan(null);
+    setImported(null);
     setTasks([]);
     setPartialSite(null);
     setError(null);
@@ -180,6 +193,9 @@ export function useGeneration({
     instructions,
     setInstructions,
     connect,
+    canImport,
+    imported,
+    startImport,
     phase,
     error,
     chars,

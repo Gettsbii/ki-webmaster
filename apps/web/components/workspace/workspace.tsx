@@ -117,7 +117,8 @@ export function Workspace({
   };
 
   const showPreview = step !== "import";
-  const generating = step === "import" && (gen.phase === "planning" || gen.phase === "building");
+  const generating =
+    step === "import" && (gen.phase === "importing" || gen.phase === "planning" || gen.phase === "building");
 
   return (
     <div className="flex flex-col bg-background lg:fixed lg:inset-x-0 lg:top-14 lg:bottom-0 lg:z-30">
@@ -251,12 +252,20 @@ export function Workspace({
               <CanvasMessage>
                 <div className="mx-auto size-12 animate-spin rounded-full border-4 border-primary/15 border-t-primary" />
                 <p className="mt-5 font-display font-semibold text-lg">
-                  {gen.phase === "planning" ? "Claude liest Ihre Inhalte …" : "Die erste Seite entsteht …"}
+                  {gen.phase === "importing"
+                    ? `${hostname} wird gelesen …`
+                    : gen.phase === "planning"
+                      ? "Claude liest Ihre Inhalte …"
+                      : "Die erste Seite entsteht …"}
                 </p>
                 <p className="mt-1 text-muted-foreground text-sm">
-                  {gen.phase === "planning"
-                    ? "Gleich sehen Sie, was gefunden wurde, und einen Plan für die neue Webseite."
-                    : "Fertige Seiten erscheinen hier sofort."}
+                  {gen.phase === "importing"
+                    ? "Startseite und wichtige Unterseiten werden abgerufen. Das dauert meist unter einer Minute."
+                    : gen.phase === "planning"
+                      ? gen.imported
+                        ? `${gen.imported.pages.length} Seiten gelesen. Gleich sehen Sie, was gefunden wurde, und einen Plan.`
+                        : "Gleich sehen Sie, was gefunden wurde, und einen Plan für die neue Webseite."
+                      : "Fertige Seiten erscheinen hier sofort."}
                 </p>
                 {gen.chars > 0 && (
                   <p className="mt-3 text-muted-foreground text-xs tabular-nums">
@@ -282,7 +291,9 @@ export function Workspace({
                 </div>
                 <p className="mt-6 font-display font-semibold text-lg">Hier entsteht Ihre neue Webseite</p>
                 <p className="mt-1 text-muted-foreground text-sm">
-                  Links Text einfügen und Wünsche ergänzen. Claude plant, Sie geben frei, dann wird gebaut.
+                  {gen.canImport
+                    ? "Links Wünsche ergänzen und die Webseite einlesen lassen. Claude plant, Sie geben frei, dann wird gebaut."
+                    : "Links Text einfügen und Wünsche ergänzen. Claude plant, Sie geben frei, dann wird gebaut."}
                 </p>
               </CanvasMessage>
             )}

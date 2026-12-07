@@ -76,3 +76,10 @@ Mandantentrennung · Schutz von Zugangsdaten und Schlüsseln · Schutz fremder I
 | Prompt Injection über Quellseite | mittel | siehe 2.3 |
 | Datenübermittlung an KI-Anbieter | mittel | Entscheidung/Vertrag mit Jens klären |
 | Formulare in statischen Seiten (Booking) | mittel | Phase 7, eigene Entscheidung |
+
+## Server-Endpunkte für Abruf und Claude (ADR-021)
+
+- Nur feste Aufgaben, keine frei formulierten Prompts vom Browser; alle Eingaben per Zod geprüft, Größenlimits.
+- Ohne `KIW_ACCESS_CODE` nur Entwicklungsmodus auf localhost; öffentlicher Betrieb nur mit Zugangscode (später Anmeldung).
+- Anthropic-Zugang nur serverseitig (`.env.local` ist per `.gitignore` ausgeschlossen); Fehlerdetails der API werden nicht an den Browser weitergegeben.
+- Abruf fremder Seiten weiterhin über `safeFetch` (blockierte Adressbereiche, fest gepinnte IP, Weiterleitungen geprüft, Größen- und Zeitlimits, robots.txt).

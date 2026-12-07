@@ -67,6 +67,7 @@ pnpm lint               Linting + Formatprüfung (Biome)
 pnpm format             Formatierung anwenden (Biome)
 pnpm test               Unit-Tests (Vitest)
 pnpm build              Produktions-Build
+pnpm dev mit apps/web/.env.local       Abruf per Adresse und Claude lokal (ADR-021, docs/LOKAL_STARTEN.md)
 pnpm --filter @kiw/web build:preview   Statische Vorschau (apps/web/preview-dist) für das Claude-Artefakt, siehe ADR-017
 ```
 
@@ -120,4 +121,4 @@ Vor folgenden Schritten immer Jens fragen:
 
 ## 9. Aktueller Stand
 
-Siehe `docs/PROJECT_STATUS.md`. Kurz: Architektur freigegeben; Grundgerüst, `website-schema` v1 und hochwertiger App-Rahmen (Demo-Modus) stehen; als Nächstes `website-renderer` (M2).
+Siehe `docs/PROJECT_STATUS.md`. Kurz: Schema, Renderer, KI-Erstellung, Crawler und Premium-Oberfläche stehen; Abruf per Adresse läuft lokal bei Jens (ADR-021).

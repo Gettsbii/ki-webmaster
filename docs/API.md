@@ -166,3 +166,9 @@ Konflikte: Weicht `baseVersionId` von `current_version_id` ab, wird mit `VERSION
 | Fremde Webseiten | Import | nur über `crawler.safeFetch` |
 | Stripe (Ph6) | Zahlungen | serverseitig + Webhook |
 | Hosting-Anbieter (Ph7) | Veröffentlichung | über `DeploymentProvider` |
+
+## Route Handler (ADR-021)
+
+- `POST /api/import` – Body `{ url }`. Antwort `{ ok: true, value: { startUrl, pages: [{ url, title, chars }], combinedText, skipped } }` oder `{ ok: false, error: { code, message } }` (Codes des Crawlers, `BAD_REQUEST`, `ACCESS_DENIED`, `NOT_CONFIGURED`, `RATE_LIMITED`, `TOO_LARGE`). Höchstens 6 Anfragen je Minute.
+- `POST /api/ai` – Body eine der Aufgaben `{ task: "plan" | "business", input: SourceInput }`, `{ task: "page", input, plan, pageIndex }`, `{ task: "changes", site, instruction }`. Antwort `StepResult` des Pakets `@kiw/ai`. Höchstens 20 Anfragen je Minute, Body ≤ 400 kB.
+- Header `x-kiw-access` mit dem Zugangscode, wenn `KIW_ACCESS_CODE` gesetzt ist.

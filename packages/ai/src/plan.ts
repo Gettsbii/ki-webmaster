@@ -53,7 +53,7 @@ export interface SourceInput {
   sourceUrl: string;
   sourceText: string;
   /** Gestaltungs- und Inhaltswünsche des Benutzers (optional). */
-  instructions?: string;
+  instructions?: string | undefined;
 }
 
 function wishesBlock(instructions: string | undefined): string {

@@ -1,11 +1,12 @@
 "use client";
 
 import { MAX_SOURCE_CHARS } from "@kiw/ai";
-import { Check, CircleAlert, ClipboardPaste, Loader2, Sparkles, Wand2, X } from "lucide-react";
+import { Check, CircleAlert, ClipboardPaste, Globe, KeyRound, Loader2, Sparkles, Wand2, X } from "lucide-react";
 import { useId, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { getAccessCode, setAccessCode } from "@/lib/ai-engine";
 import { cn } from "@/lib/utils";
 import type { Generation, Task } from "./use-generation";
 
@@ -43,35 +44,10 @@ function SourceInput({
   const id = useId();
   const wishId = useId();
   const [text, setText] = useState("");
-  const busy = gen.phase === "planning";
+  const busy = gen.phase === "planning" || gen.phase === "importing";
 
-  return (
-    <div className="space-y-5">
-      <div>
-        <p className="font-medium text-primary text-xs uppercase tracking-[0.14em]">Schritt 1 · Inhalte</p>
-        <h2 className="mt-1 font-display font-semibold text-xl">Was soll Claude übernehmen?</h2>
-        <p className="mt-1.5 text-muted-foreground text-sm leading-relaxed">
-          Aus dem Text von <strong className="text-foreground">{hostname}</strong> und Ihren Wünschen erstellt Claude
-          zuerst einen Plan, den Sie freigeben.
-        </p>
-      </div>
-
-      <div className="space-y-1.5">
-        <label htmlFor={wishId} className="flex items-center gap-1.5 font-medium text-sm">
-          <Wand2 className="size-4 text-primary" aria-hidden /> Ihre Wünsche{" "}
-          <span className="font-normal text-muted-foreground">(optional)</span>
-        </label>
-        <textarea
-          id={wishId}
-          value={gen.instructions}
-          onChange={(e) => gen.setInstructions(e.target.value.slice(0, 1500))}
-          disabled={busy}
-          rows={3}
-          placeholder="Zum Beispiel: ruhigere Farben, Termine groß auf der Startseite, ein Bereich für Sponsoren …"
-          className="w-full resize-y rounded-xl border bg-secondary/50 p-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:opacity-60"
-        />
-      </div>
-
+  const paste = (
+    <div className="space-y-3">
       <div className="space-y-1.5">
         <label htmlFor={id} className="flex items-center gap-1.5 font-medium text-sm">
           <ClipboardPaste className="size-4 text-primary" aria-hidden /> Text Ihrer alten Webseite
@@ -100,35 +76,99 @@ function SourceInput({
           placeholder="Hier den kopierten Text einfügen …"
           className="w-full resize-y rounded-xl border bg-background p-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:opacity-60"
         />
-        <p className="flex justify-between gap-2 text-muted-foreground text-xs">
-          <span>Automatischer Abruf über die Adresse folgt mit dem eigenen Server.</span>
-          <span className="shrink-0">
-            {text.length.toLocaleString("de-DE")} / {MAX_SOURCE_CHARS.toLocaleString("de-DE")}
-          </span>
+        <p className="text-right text-muted-foreground text-xs">
+          {text.length.toLocaleString("de-DE")} / {MAX_SOURCE_CHARS.toLocaleString("de-DE")}
         </p>
       </div>
-
-      {gen.error && (
-        <Alert variant="destructive">
-          <AlertTitle>Das hat nicht geklappt</AlertTitle>
-          <AlertDescription>{gen.error}</AlertDescription>
-        </Alert>
-      )}
-
       <Button
         className="h-11 w-full rounded-full"
         size="lg"
+        variant={gen.canImport ? "outline" : "default"}
         disabled={busy || text.trim().length < 80}
         onClick={() => void gen.startPlan(text)}
       >
-        {busy ? <Loader2 className="animate-spin" aria-hidden /> : <Sparkles aria-hidden />}
-        {busy ? "Claude erstellt den Plan …" : "Plan erstellen"}
+        {gen.phase === "planning" ? <Loader2 className="animate-spin" aria-hidden /> : <Sparkles aria-hidden />}
+        Plan aus diesem Text erstellen
       </Button>
-      <p className="text-muted-foreground text-xs leading-relaxed" aria-live="polite">
-        {busy
-          ? "Claude liest Ihre Inhalte und schlägt Seiten und Gestaltung vor. Das dauert etwa 30 Sekunden."
-          : "Beim ersten Mal fragt Claude, ob diese Seite Claude nutzen darf. Ihr Text wird nur für diesen Entwurf an Claude gesendet und hier nicht gespeichert."}
-      </p>
+    </div>
+  );
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <p className="font-medium text-primary text-xs uppercase tracking-[0.14em]">Schritt 1 · Inhalte</p>
+        <h2 className="mt-1 font-display font-semibold text-xl">Was soll Claude übernehmen?</h2>
+        <p className="mt-1.5 text-muted-foreground text-sm leading-relaxed">
+          Aus den Inhalten von <strong className="text-foreground">{hostname}</strong> und Ihren Wünschen erstellt
+          Claude zuerst einen Plan, den Sie freigeben.
+        </p>
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor={wishId} className="flex items-center gap-1.5 font-medium text-sm">
+          <Wand2 className="size-4 text-primary" aria-hidden /> Ihre Wünsche{" "}
+          <span className="font-normal text-muted-foreground">(optional)</span>
+        </label>
+        <textarea
+          id={wishId}
+          value={gen.instructions}
+          onChange={(e) => gen.setInstructions(e.target.value.slice(0, 1500))}
+          disabled={busy}
+          rows={3}
+          placeholder="Zum Beispiel: ruhigere Farben, Termine groß auf der Startseite, ein Bereich für Sponsoren …"
+          className="w-full resize-y rounded-xl border bg-secondary/50 p-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:opacity-60"
+        />
+      </div>
+
+      {gen.canImport ? (
+        <div className="space-y-4">
+          <div className="glass hairline-gradient rounded-2xl p-4">
+            <p className="flex items-center gap-2 font-medium text-sm">
+              <Globe className="size-4 text-primary" aria-hidden /> {hostname}
+            </p>
+            <p className="mt-1.5 text-muted-foreground text-xs leading-relaxed">
+              Claude liest bis zu fünf Seiten: Startseite und die wichtigsten Unterseiten wie Kontakt, Impressum und
+              Leistungen. Danach erhalten Sie einen Plan zum Freigeben.
+            </p>
+          </div>
+          <Button className="h-11 w-full rounded-full" size="lg" disabled={busy} onClick={() => void gen.startImport()}>
+            {busy ? <Loader2 className="animate-spin" aria-hidden /> : <Sparkles aria-hidden />}
+            {gen.phase === "importing"
+              ? "Webseite wird gelesen …"
+              : gen.phase === "planning"
+                ? "Claude erstellt den Plan …"
+                : "Webseite einlesen und Plan erstellen"}
+          </Button>
+          {gen.error && (
+            <Alert variant="destructive">
+              <AlertTitle>Das hat nicht geklappt</AlertTitle>
+              <AlertDescription>{gen.error}</AlertDescription>
+            </Alert>
+          )}
+          <AccessCode />
+          <details className="group rounded-xl border p-3 text-sm">
+            <summary className="cursor-pointer font-medium text-muted-foreground group-open:mb-3">
+              Stattdessen Text selbst einfügen
+            </summary>
+            {paste}
+          </details>
+        </div>
+      ) : (
+        <>
+          {paste}
+          {gen.error && (
+            <Alert variant="destructive">
+              <AlertTitle>Das hat nicht geklappt</AlertTitle>
+              <AlertDescription>{gen.error}</AlertDescription>
+            </Alert>
+          )}
+          <p className="text-muted-foreground text-xs leading-relaxed" aria-live="polite">
+            {busy
+              ? "Claude liest Ihre Inhalte und schlägt Seiten und Gestaltung vor. Das dauert etwa 30 Sekunden."
+              : "Beim ersten Mal fragt Claude, ob diese Seite Claude nutzen darf. Ihr Text wird nur für diesen Entwurf an Claude gesendet und hier nicht gespeichert."}
+          </p>
+        </>
+      )}
 
       <div className="border-t pt-4 text-sm">
         <button type="button" onClick={onExamples} className="font-medium text-primary hover:underline">
@@ -245,6 +285,31 @@ function WorkList({ gen }: { gen: Generation }) {
           <AlertDescription>{gen.error}</AlertDescription>
         </Alert>
       )}
+    </div>
+  );
+}
+
+/** Zugangscode für eine gehostete App (lokal nicht nötig). Wird nur für diese Sitzung im Browser gemerkt. */
+function AccessCode() {
+  const id = useId();
+  const [code, setCode] = useState(() => getAccessCode());
+  return (
+    <div className="flex items-center gap-2 text-xs">
+      <label htmlFor={id} className="flex shrink-0 items-center gap-1 text-muted-foreground">
+        <KeyRound className="size-3.5" aria-hidden /> Zugangscode
+      </label>
+      <input
+        id={id}
+        type="password"
+        value={code}
+        autoComplete="off"
+        onChange={(e) => {
+          setCode(e.target.value);
+          setAccessCode(e.target.value);
+        }}
+        placeholder="nur bei Online-Betrieb nötig"
+        className="h-8 w-full rounded-lg border bg-transparent px-2.5 outline-none focus-visible:border-ring"
+      />
     </div>
   );
 }

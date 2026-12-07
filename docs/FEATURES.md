@@ -37,7 +37,7 @@
 | F-021 | Branche erkennen | P0 | M3 | F-019 | in Arbeit |
 | F-022 | Inhalte strukturieren | P0 | M3 | F-019, F-020 | offen |
 | F-023 | Fehlende/unsichere Angaben markieren | P0 | M3 | F-022 | offen |
-| F-024 | Importstatus und Fehler anzeigen | P0 | M3 | F-017, [Jobs] | Mock |
+| F-024 | Importstatus und Fehler anzeigen | P0 | M3 | F-017, [Jobs] | in Arbeit |
 | F-025 | Strukturiertes Webseitenmodell erzeugen | P0 | M4 | [Schema], [AI], F-022 | in Arbeit |
 | F-026 | Branchenspezifische Seitenstruktur | P0 | M4 | F-021, F-025 | in Arbeit |
 | F-027 | Automatischer Designvorschlag | P0 | M4 | F-025 | in Arbeit |

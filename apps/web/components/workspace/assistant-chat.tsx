@@ -1,10 +1,10 @@
 "use client";
 
-import { type CompleteFn, proposeChanges } from "@kiw/ai";
 import type { SiteModel } from "@kiw/website-schema";
 import { ArrowUp, Loader2, Undo2 } from "lucide-react";
 import { type FormEvent, type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { BrandMark } from "@/components/brand-mark";
+import type { AiEngine } from "@/lib/ai-engine";
 import { cn } from "@/lib/utils";
 
 const SUGGESTIONS = [
@@ -35,7 +35,7 @@ export function AssistantChat({
   canUndo,
 }: {
   site: SiteModel;
-  connect: () => Promise<CompleteFn | null>;
+  connect: () => Promise<AiEngine | null>;
   onApply: (next: SiteModel) => void;
   onUndo: () => void;
   canUndo: boolean;
@@ -63,17 +63,17 @@ export function AssistantChat({
     setText("");
     push({ role: "user", text: instruction });
     setBusy(true);
-    const complete = await connect();
-    if (!complete) {
+    const engine = await connect();
+    if (!engine) {
       push({
         role: "assistant",
         error: true,
-        text: "Claude ist hier nicht verfügbar. Änderungswünsche funktionieren derzeit in der Vorschau als Claude-Artefakt.",
+        text: "Claude ist hier nicht verfügbar. Bitte den Zugriff auf Claude erlauben.",
       });
       setBusy(false);
       return;
     }
-    const result = await proposeChanges({ site, instruction }, complete);
+    const result = await engine.proposeChanges({ site, instruction });
     if (!result.ok) {
       push({ role: "assistant", error: true, text: result.error.message });
     } else if (result.value.operationCount === 0) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, FileText, Palette } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileText, Globe, Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Generation } from "./use-generation";
 
@@ -27,6 +27,29 @@ export function PlanView({ gen }: { gen: Generation }) {
         <p className="font-medium text-primary text-xs uppercase tracking-wider">Plan für Ihre neue Webseite</p>
         <h2 className="mt-1 font-bold text-2xl tracking-tight">{plan.siteName}</h2>
         <p className="mt-3 text-muted-foreground">{plan.summary}</p>
+        {gen.imported && (
+          <div className="mt-5 border-t pt-4">
+            <p className="flex items-center gap-2 font-medium text-sm">
+              <Globe className="size-4 text-primary" aria-hidden /> Gelesene Seiten ({gen.imported.pages.length})
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
+              {gen.imported.pages.map((p) => (
+                <li
+                  key={p.url}
+                  className="max-w-full truncate rounded-full border px-2.5 py-0.5 text-muted-foreground"
+                  title={p.url}
+                >
+                  {p.title || new URL(p.url).pathname}
+                </li>
+              ))}
+            </ul>
+            {gen.imported.skipped.length > 0 && (
+              <p className="mt-2 text-muted-foreground text-xs">
+                {gen.imported.skipped.length} Seiten übersprungen (z. B. nicht erlaubt oder nicht erreichbar).
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
