@@ -1,0 +1,9 @@
+{
+  "name": "ki-webmaster",
+  "private": true,
+  "description": "KI-Webmaster – SaaS zur KI-gestützten Modernisierung kleiner Webseiten. Skripte und Abhängigkeiten folgen mit Entwicklungsschritt 1.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  }
+}
