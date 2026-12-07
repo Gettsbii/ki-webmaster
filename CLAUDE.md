@@ -67,6 +67,7 @@ pnpm lint               Linting + Formatprüfung (Biome)
 pnpm format             Formatierung anwenden (Biome)
 pnpm test               Unit-Tests (Vitest)
 pnpm build              Produktions-Build
+pnpm --filter @kiw/web build:preview   Statische Vorschau (apps/web/preview-dist) für das Claude-Artefakt, siehe ADR-017
 ```
 
 Geplant (noch nicht eingerichtet):
@@ -90,6 +91,7 @@ Hinweise: shadcn/ui-Komponenten liegen in `apps/web/components/ui` und werden ni
 - **Tests:** Jede abgeschlossene Funktion hat Tests. Kein Test wird übersprungen oder deaktiviert, um grün zu werden.
 - **Commits:** Ein Commit je abgeschlossenem, nachvollziehbarem Arbeitsschritt. Format: `<bereich>: <was> (F-xxx)`, z. B. `crawler: SSRF-Schutz für URL-Abruf (F-017)`.
 - **Keine Änderungen außerhalb des Projektverzeichnisses.**
+- **Vorschau und Push (ADR-017):** Nach jedem Schritt die Vorschau neu bauen und das Artefakt „KI-Webmaster – Vorschau“ aktualisieren. Commits lokal halten; nach GitHub pushen erst, wenn Jens den Stand freigibt.
 
 ## 7. Dokumentationspflicht
 

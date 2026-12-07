@@ -18,6 +18,7 @@
 
 ## Zuletzt abgeschlossen
 
+- Klickbare Vorschau als privates Claude-Artefakt „KI-Webmaster – Vorschau“ (ADR-017): `pnpm --filter @kiw/web build:preview`, danach neu veröffentlichen. Commits bleiben lokal, bis Jens einen Stand freigibt.
 - App-Rahmen (ROADMAP M1b).
 - Entwicklungsschritt 2: `website-schema` v1 (ROADMAP M2, Punkt 1).
 - Entwicklungsschritt 1: Monorepo- und Next.js-Grundgerüst, CI (ROADMAP M1).
