@@ -1,3 +1,4 @@
+export { type ChangeProposal, proposeChanges } from "./changes";
 export {
   type Draft,
   type DraftBusiness,
@@ -16,6 +17,7 @@ export {
   generatePage,
   PlanSchema,
   type SitePlan,
+  type SourceInput,
   type StepResult,
 } from "./plan";
 export { buildGenerationPrompt, MAX_SOURCE_CHARS } from "./prompt";

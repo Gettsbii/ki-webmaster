@@ -31,11 +31,15 @@ export type Phase = "input" | "planning" | "plan" | "building" | "done";
  */
 export function useGeneration({
   sourceUrl,
+  initialInstructions = "",
   onGenerated,
 }: {
   sourceUrl: string;
+  /** Wünsche aus dem Startfeld (Parameter `wunsch`). */
+  initialInstructions?: string;
   onGenerated: (site: SiteModel, report: ConversionReport) => void;
 }) {
+  const [instructions, setInstructions] = useState(initialInstructions.slice(0, 1500));
   const [phase, setPhase] = useState<Phase>("input");
   const [error, setError] = useState<string | null>(null);
   const [chars, setChars] = useState(0);
@@ -68,7 +72,7 @@ export function useGeneration({
         setPhase("input");
         return;
       }
-      const result = await createPlan({ sourceUrl, sourceText: text }, fn);
+      const result = await createPlan({ sourceUrl, sourceText: text, instructions }, fn);
       if (!result.ok) {
         setError(result.error.message);
         setPhase("input");
@@ -78,7 +82,7 @@ export function useGeneration({
       setIncluded(result.value.pages.map(() => true));
       setPhase("plan");
     },
-    [connect, sourceUrl],
+    [connect, sourceUrl, instructions],
   );
 
   const togglePage = useCallback((index: number) => {
@@ -89,7 +93,7 @@ export function useGeneration({
   const build = useCallback(async () => {
     const fn = complete.current;
     if (!plan || !fn) return;
-    const input = { sourceUrl, sourceText: sourceText.current };
+    const input = { sourceUrl, sourceText: sourceText.current, instructions };
     const chosen: SitePlan = { ...plan, pages: plan.pages.filter((_, i) => included[i]) };
     const list: Task[] = [
       { id: "business", label: "Kontaktdaten, Öffnungszeiten und Rechtliches übernehmen", status: "pending" },
@@ -162,7 +166,7 @@ export function useGeneration({
     setPhase("done");
     // Kurz stehen lassen, damit die abgehakte Liste sichtbar ist.
     setTimeout(() => onGenerated(checked.value, report), 1200);
-  }, [plan, included, sourceUrl, onGenerated]);
+  }, [plan, included, sourceUrl, instructions, onGenerated]);
 
   const reset = useCallback(() => {
     setPhase("input");
@@ -172,7 +176,22 @@ export function useGeneration({
     setError(null);
   }, []);
 
-  return { phase, error, chars, plan, included, togglePage, tasks, partialSite, startPlan, build, reset };
+  return {
+    instructions,
+    setInstructions,
+    connect,
+    phase,
+    error,
+    chars,
+    plan,
+    included,
+    togglePage,
+    tasks,
+    partialSite,
+    startPlan,
+    build,
+    reset,
+  };
 }
 
 export type Generation = ReturnType<typeof useGeneration>;

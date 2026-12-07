@@ -221,3 +221,61 @@ describe("mehrstufige Generierung", () => {
     expect(result.ok || result.error.code).toBe("AI_INVALID_OUTPUT");
   });
 });
+
+describe("Kundenwünsche und Änderungswünsche", () => {
+  const input = { sourceUrl: "https://holzwurm.example/", sourceText: SOURCE };
+  const { site } = draftToSiteModel(draft(), { url: input.sourceUrl, text: SOURCE });
+
+  it("gibt Kundenwünsche als gekennzeichnete Daten an den Plan weiter", async () => {
+    const { createPlan } = await import("./index");
+    let prompt = "";
+    await createPlan({ ...input, instructions: "Bitte dunkles Design" }, async (messages) => {
+      prompt = messages[0]?.content ?? "";
+      return "{}";
+    });
+    expect(prompt).toContain("WÜNSCHE DES KUNDEN");
+    expect(prompt).toContain("Bitte dunkles Design");
+    let plain = "";
+    await createPlan(input, async (messages) => {
+      plain = messages[0]?.content ?? "";
+      return "{}";
+    });
+    expect(plain).not.toContain("WÜNSCHE DES KUNDEN");
+  });
+
+  it("setzt einen Änderungswunsch als Operationen um", async () => {
+    const { proposeChanges } = await import("./index");
+    const result = await proposeChanges({ site, instruction: "Schlichteres Layout" }, async () =>
+      JSON.stringify({
+        summary: "Layout auf klassisch umgestellt.",
+        operations: [{ op: "theme.setLayoutVariant", variant: "classic" }],
+      }),
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.site.theme.layoutVariant).toBe("classic");
+    expect(result.value.operationCount).toBe(1);
+  });
+
+  it("lehnt erfundene Fakten ab und korrigiert einmal", async () => {
+    const { proposeChanges } = await import("./index");
+    const answers = [
+      { summary: "Telefon geändert.", operations: [{ op: "business.setPhone", value: "0123" }] },
+      { summary: "Kontaktdaten ändern Sie bitte selbst.", operations: [] },
+    ];
+    let call = 0;
+    const result = await proposeChanges({ site, instruction: "Neue Telefonnummer 0123" }, async () =>
+      JSON.stringify(answers[Math.min(call++, 1)]),
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.operationCount).toBe(0);
+    expect(result.value.site).toBe(site);
+  });
+
+  it("meldet leere Wünsche", async () => {
+    const { proposeChanges } = await import("./index");
+    const result = await proposeChanges({ site, instruction: "  " }, async () => "{}");
+    expect(result.ok || result.error.code).toBe("SOURCE_TOO_SHORT");
+  });
+});

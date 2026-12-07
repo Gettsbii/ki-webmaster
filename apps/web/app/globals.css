@@ -1,29 +1,41 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
 
 @custom-variant dark (&:is(.dark *));
 
-/* Design-Tokens der SaaS-App (shadcn/ui, Basis „neutral“, Primärfarbe Indigo). Kundenseiten nutzen eigene Tokens im Renderer. */
+/*
+   VOICE  Werkzeug für Menschen ohne Agentur: klar, selbstbewusst, handwerklich präzise
+   IDEA   Eine Werkstatt: alte Seite rein, neue Seite raus – der Baukasten zeigt die Arbeit live
+   PICTURE die erzeugten Webseiten selbst, groß und echt gerendert
+   COLOUR weißer Grund, Tinte #0b0d17, Kobalt #1240e0 führt, kühle Fläche #eef2ff, Signal #ff5a1f sparsam
+   TYPE   Space Grotesk (Display) + Inter (Text), selbst gehostet
+   LAYOUT Startseite: Titel oben links, breites Eingabefeld, Beispiele als breite Bühne; Arbeitsbereich: Assistent links, Vorschau rechts
+   Kundenseiten nutzen eigene Tokens im Renderer.
+*/
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #0b0d17;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: #0b0d17;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.488 0.217 264.4);
+  --popover-foreground: #0b0d17;
+  --primary: #1240e0;
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --secondary: #eef2ff;
+  --secondary-foreground: #0b0d17;
+  --muted: #f4f6fb;
+  --muted-foreground: #5a6072;
+  --accent: #eef2ff;
+  --accent-foreground: #0b0d17;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.62 0.17 264.4);
+  --border: #e2e6f0;
+  --input: #d5dbea;
+  --ring: #1240e0;
+  --signal: #ff5a1f;
+  --cobalt-deep: #0a2a9e;
 }
 
 .dark {
@@ -48,6 +60,10 @@
 }
 
 @theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-signal: var(--signal);
+  --color-cobalt-deep: var(--cobalt-deep);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -77,6 +93,13 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
   }
 }

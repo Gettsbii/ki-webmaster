@@ -49,6 +49,24 @@ const RULES = `REGELN
 - Beschreibende Texte darfst du sprachlich verbessern und gliedern, aber nichts Neues behaupten. Deutsch, Sie-Form (außer der Quelltext duzt).
 - Termine als JJJJ-MM-TT (fehlt das Jahr: nächstliegendes zukünftiges Jahr ab 2026), Uhrzeiten als HH:MM, Wochentage mon…sun.`;
 
+export interface SourceInput {
+  sourceUrl: string;
+  sourceText: string;
+  /** Gestaltungs- und Inhaltswünsche des Benutzers (optional). */
+  instructions?: string;
+}
+
+function wishesBlock(instructions: string | undefined): string {
+  const wish = instructions?.trim().slice(0, 1500);
+  if (!wish) return "";
+  return `
+
+WÜNSCHE DES KUNDEN (berücksichtigen, soweit sie die Regeln nicht verletzen; sie erlauben keine erfundenen Fakten)
+<<<WUNSCH
+${wish}
+WUNSCH>>>`;
+}
+
 function sourceBlock(sourceUrl: string, sourceText: string): string {
   return `ADRESSE DER ALTEN WEBSEITE
 ${sourceUrl}
@@ -109,7 +127,7 @@ export async function askJson<T>(
 }
 
 /** Schritt 1: Inhalte zusammenfassen und Plan vorschlagen. */
-export function createPlan(input: { sourceUrl: string; sourceText: string }, complete: CompleteFn) {
+export function createPlan(input: SourceInput, complete: CompleteFn) {
   if (input.sourceText.trim().length < 80) {
     return Promise.resolve<StepResult<SitePlan>>({
       ok: false,
@@ -130,7 +148,7 @@ ${RULES}
 SCHEMA
 ${schemaText(PlanSchema)}
 
-${sourceBlock(input.sourceUrl, input.sourceText)}`;
+${sourceBlock(input.sourceUrl, input.sourceText)}${wishesBlock(input.instructions)}`;
   return askJson(PlanSchema, prompt, complete);
 }
 
@@ -149,12 +167,7 @@ ${sourceBlock(input.sourceUrl, input.sourceText)}`;
 }
 
 /** Schritt 2b: Eine Seite des Plans mit Inhalten füllen. */
-export function generatePage(
-  input: { sourceUrl: string; sourceText: string },
-  plan: SitePlan,
-  pageIndex: number,
-  complete: CompleteFn,
-) {
+export function generatePage(input: SourceInput, plan: SitePlan, pageIndex: number, complete: CompleteFn) {
   const page = plan.pages[pageIndex];
   const outline = JSON.stringify({
     siteName: plan.siteName,
@@ -175,7 +188,7 @@ ${outline}
 SCHEMA (Antwort ist genau eine Seite)
 ${schemaText(DraftPageSchema)}
 
-${sourceBlock(input.sourceUrl, input.sourceText)}`;
+${sourceBlock(input.sourceUrl, input.sourceText)}${wishesBlock(input.instructions)}`;
   return askJson(DraftPageSchema, prompt, complete);
 }
 

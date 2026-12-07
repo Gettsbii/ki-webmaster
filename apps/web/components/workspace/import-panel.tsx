@@ -1,7 +1,7 @@
 "use client";
 
 import { MAX_SOURCE_CHARS } from "@kiw/ai";
-import { Check, CircleAlert, ClipboardPaste, Loader2, Sparkles, X } from "lucide-react";
+import { Check, CircleAlert, ClipboardPaste, Loader2, Sparkles, Wand2, X } from "lucide-react";
 import { useId, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -41,63 +41,70 @@ function SourceInput({
   onExamples: () => void;
 }) {
   const id = useId();
+  const wishId = useId();
   const [text, setText] = useState("");
   const busy = gen.phase === "planning";
 
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-semibold text-lg">Inhalte übernehmen</h2>
-        <p className="mt-1 text-muted-foreground text-sm">
-          Aus dem Text von <strong className="text-foreground">{hostname}</strong> erstellt Claude zuerst einen Plan für
-          Ihre neue Webseite.
+        <p className="font-medium text-primary text-xs uppercase tracking-[0.14em]">Schritt 1 · Inhalte</p>
+        <h2 className="mt-1 font-display font-semibold text-xl">Was soll Claude übernehmen?</h2>
+        <p className="mt-1.5 text-muted-foreground text-sm leading-relaxed">
+          Aus dem Text von <strong className="text-foreground">{hostname}</strong> und Ihren Wünschen erstellt Claude
+          zuerst einen Plan, den Sie freigeben.
         </p>
       </div>
 
-      <ol className="space-y-2 rounded-lg border bg-muted/40 p-4 text-sm">
-        <li className="flex gap-2">
-          <span className="font-semibold text-primary">1.</span>
-          <span>
-            Alte Webseite in neuem Fenster öffnen{" "}
-            <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">
-              ({hostname})
-            </a>
-            .
-          </span>
-        </li>
-        <li className="flex gap-2">
-          <span className="font-semibold text-primary">2.</span>
-          <span>
-            Alles markieren und kopieren (<kbd className="rounded border bg-background px-1">Strg</kbd>+
-            <kbd className="rounded border bg-background px-1">A</kbd>, dann{" "}
-            <kbd className="rounded border bg-background px-1">Strg</kbd>+
-            <kbd className="rounded border bg-background px-1">C</kbd>). Gern auch Kontakt- und Impressumsseite.
-          </span>
-        </li>
-        <li className="flex gap-2">
-          <span className="font-semibold text-primary">3.</span>
-          <span>Hier einfügen und „Plan erstellen“ klicken.</span>
-        </li>
-      </ol>
-      <p className="text-muted-foreground text-xs">
-        Der automatische Abruf direkt über die Adresse kommt, sobald die App auf einem eigenen Server läuft.
-      </p>
+      <div className="space-y-1.5">
+        <label htmlFor={wishId} className="flex items-center gap-1.5 font-medium text-sm">
+          <Wand2 className="size-4 text-primary" aria-hidden /> Ihre Wünsche{" "}
+          <span className="font-normal text-muted-foreground">(optional)</span>
+        </label>
+        <textarea
+          id={wishId}
+          value={gen.instructions}
+          onChange={(e) => gen.setInstructions(e.target.value.slice(0, 1500))}
+          disabled={busy}
+          rows={3}
+          placeholder="Zum Beispiel: ruhigere Farben, Termine groß auf der Startseite, ein Bereich für Sponsoren …"
+          className="w-full resize-y rounded-xl border bg-secondary/50 p-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:opacity-60"
+        />
+      </div>
 
       <div className="space-y-1.5">
         <label htmlFor={id} className="flex items-center gap-1.5 font-medium text-sm">
-          <ClipboardPaste className="size-4" aria-hidden /> Text Ihrer alten Webseite
+          <ClipboardPaste className="size-4 text-primary" aria-hidden /> Text Ihrer alten Webseite
         </label>
+        <ol className="space-y-1 text-muted-foreground text-xs leading-relaxed">
+          <li>
+            1. Alte Seite öffnen:{" "}
+            <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+              {hostname}
+            </a>
+          </li>
+          <li>
+            2. Alles markieren und kopieren (<kbd className="rounded border bg-background px-1">Strg</kbd>+
+            <kbd className="rounded border bg-background px-1">A</kbd>,{" "}
+            <kbd className="rounded border bg-background px-1">Strg</kbd>+
+            <kbd className="rounded border bg-background px-1">C</kbd>), gern auch Kontakt und Impressum
+          </li>
+          <li>3. Hier einfügen</li>
+        </ol>
         <textarea
           id={id}
           value={text}
           onChange={(e) => setText(e.target.value.slice(0, MAX_SOURCE_CHARS))}
           disabled={busy}
-          rows={9}
+          rows={8}
           placeholder="Hier den kopierten Text einfügen …"
-          className="w-full resize-y rounded-lg border bg-background p-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60"
+          className="w-full resize-y rounded-xl border bg-background p-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:opacity-60"
         />
-        <p className="text-right text-muted-foreground text-xs">
-          {text.length.toLocaleString("de-DE")} / {MAX_SOURCE_CHARS.toLocaleString("de-DE")} Zeichen
+        <p className="flex justify-between gap-2 text-muted-foreground text-xs">
+          <span>Automatischer Abruf über die Adresse folgt mit dem eigenen Server.</span>
+          <span className="shrink-0">
+            {text.length.toLocaleString("de-DE")} / {MAX_SOURCE_CHARS.toLocaleString("de-DE")}
+          </span>
         </p>
       </div>
 
@@ -109,7 +116,7 @@ function SourceInput({
       )}
 
       <Button
-        className="w-full"
+        className="h-11 w-full rounded-full"
         size="lg"
         disabled={busy || text.trim().length < 80}
         onClick={() => void gen.startPlan(text)}
@@ -117,15 +124,15 @@ function SourceInput({
         {busy ? <Loader2 className="animate-spin" aria-hidden /> : <Sparkles aria-hidden />}
         {busy ? "Claude erstellt den Plan …" : "Plan erstellen"}
       </Button>
-      <p className="text-muted-foreground text-xs" aria-live="polite">
+      <p className="text-muted-foreground text-xs leading-relaxed" aria-live="polite">
         {busy
           ? "Claude liest Ihre Inhalte und schlägt Seiten und Gestaltung vor. Das dauert etwa 30 Sekunden."
           : "Beim ersten Mal fragt Claude, ob diese Seite Claude nutzen darf. Ihr Text wird nur für diesen Entwurf an Claude gesendet und hier nicht gespeichert."}
       </p>
 
       <div className="border-t pt-4 text-sm">
-        <button type="button" onClick={onExamples} className="text-primary hover:underline">
-          Ohne eigenen Text: fertige Beispielseite ansehen
+        <button type="button" onClick={onExamples} className="font-medium text-primary hover:underline">
+          Ohne eigenen Text: fertige Beispielseite ansehen →
         </button>
       </div>
     </div>

@@ -17,7 +17,15 @@ function asFixture(value: string | undefined): FixtureName | undefined {
   return (FIXTURE_NAMES as readonly string[]).includes(value ?? "") ? (value as FixtureName) : undefined;
 }
 
-export function WorkspaceEntry({ url, example }: { url: string; example?: string | undefined }) {
+export function WorkspaceEntry({
+  url,
+  example,
+  wish,
+}: {
+  url: string;
+  example?: string | undefined;
+  wish?: string | undefined;
+}) {
   const fixture = asFixture(example);
   if (fixture) {
     const host = EXAMPLE_HOSTS[fixture];
@@ -37,5 +45,5 @@ export function WorkspaceEntry({ url, example }: { url: string; example?: string
       </div>
     );
   }
-  return <Workspace sourceUrl={result.url} hostname={result.hostname} />;
+  return <Workspace sourceUrl={result.url} hostname={result.hostname} wish={wish ?? ""} />;
 }

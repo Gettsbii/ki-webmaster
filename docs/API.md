@@ -72,7 +72,7 @@ Fehlercodes (Auszug): `IMPORT_INVALID_URL`, `IMPORT_BLOCKED_ADDRESS`, `IMPORT_DN
 
 ### 2.4 `@kiw/ai`
 
-Implementiert (2026-12-07, ADR-019): `generateSiteModel({ sourceUrl, sourceText }, complete: CompleteFn, { maxRepairs? })` → `{ site, report: { verified, dropped }, repairs }` bzw. Fehler `SOURCE_TOO_SHORT | AI_UNAVAILABLE | AI_INVALID_OUTPUT | MODEL_INVALID`; `draftToSiteModel(draft, { url, text })`; `SourceText` (Faktenabgleich). Mehrstufig: `createPlan(input, complete)` → `SitePlan`; `extractBusiness(input, complete)`; `generatePage(input, plan, index, complete)`; `assembleDraft(plan, business, pages)`; `askJson(schema, prompt, complete)`. Geplante Serverfassung:
+Implementiert (2026-12-07, ADR-019): `generateSiteModel({ sourceUrl, sourceText }, complete: CompleteFn, { maxRepairs? })` → `{ site, report: { verified, dropped }, repairs }` bzw. Fehler `SOURCE_TOO_SHORT | AI_UNAVAILABLE | AI_INVALID_OUTPUT | MODEL_INVALID`; `draftToSiteModel(draft, { url, text })`; `SourceText` (Faktenabgleich). Mehrstufig: `createPlan(input, complete)` → `SitePlan`; `extractBusiness(input, complete)`; `generatePage(input, plan, index, complete)`; `assembleDraft(plan, business, pages)`; `askJson(schema, prompt, complete)`. `input` ist `SourceInput { sourceUrl, sourceText, instructions? }` (Kundenwünsche, ADR-020). Änderungswünsche: `proposeChanges({ site, instruction }, complete)` → `ChangeProposal { site, summary, operationCount }` (Operationen mit Akteur `ai`). Geplante Serverfassung:
 
 ```ts
 interface AiCallUsage { model: string; inputTokens: number; outputTokens: number; cacheReadTokens: number; costMicroUsd: number }

@@ -53,7 +53,7 @@
 | F-037 | Texte direkt bearbeiten | P0 | M5 | F-033 | in Arbeit |
 | F-038 | Bilder austauschen | P1 | Ph6 | F-033, sichere Uploads | offen |
 | F-039 | Abschnitte hinzufügen/entfernen | P1 | M5 | F-033 | offen |
-| F-040 | Änderungswünsche per Texteingabe | P0 | M5 | [AI], F-033 | offen |
+| F-040 | Änderungswünsche per Texteingabe | P0 | M5 | [AI], F-033 | in Arbeit |
 | F-041 | KI-Änderung vor Übernahme prüfen | P0 | M5 | F-040 | offen |
 | F-042 | Änderungen rückgängig machen | P0 | M5 | F-014 | in Arbeit |
 | F-043 | Mobil-/Tablet-/Desktop-Vorschau | P0 | M2 | F-029 | in Arbeit |

@@ -1,8 +1,12 @@
+import { BrandMark } from "@/components/brand-mark";
+
 export function SiteFooter() {
   return (
-    <footer className="border-t">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>KI-Webmaster (Arbeitstitel) · früher Entwicklungsstand</p>
+    <footer className="border-t bg-background">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-4 py-8 text-muted-foreground text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p className="flex items-center gap-2">
+          <BrandMark className="size-5" /> KI-Webmaster (Arbeitstitel) · früher Entwicklungsstand
+        </p>
         <p>Impressum und Datenschutz folgen vor dem Start.</p>
       </div>
     </footer>
