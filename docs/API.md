@@ -127,7 +127,7 @@ Konflikte: Weicht `baseVersionId` von `current_version_id` ab, wird mit `VERSION
 | Pfad | Zweck | Status |
 |---|---|---|
 | `/` | Landingpage mit URL-Eingabe | vorhanden |
-| `/arbeitsbereich?url=…` | Arbeitsbereich (Import, Entwurf, Bearbeiten, Export) mit Vorschau | vorhanden, Demo-Modus ohne Speicherung |
+| `/arbeitsbereich?url=…` bzw. `/arbeitsbereich?beispiel=verein|dj|handwerk` | Arbeitsbereich (Import, Entwurf, Bearbeiten, Export) mit Vorschau | vorhanden, Demo-Modus ohne Speicherung |
 | `/projekte` | Projektliste | Hinweisseite bis M3 |
 
 ## 4a. Web-App: Route Handler

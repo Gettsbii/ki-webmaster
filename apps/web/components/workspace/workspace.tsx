@@ -31,11 +31,20 @@ function warningsOf(site: SiteModel): ValidationIssue[] {
   return validateSite(site).warnings;
 }
 
-export function Workspace({ sourceUrl, hostname }: { sourceUrl: string; hostname: string }) {
-  const [step, setStep] = useState<Step>("import");
-  const [reached, setReached] = useState<Step>("import");
-  const [fixture, setFixture] = useState<FixtureName>("verein");
-  const [site, setSite] = useState<SiteModel>(() => loadFixture("verein"));
+export function Workspace({
+  sourceUrl,
+  hostname,
+  initialFixture,
+}: {
+  sourceUrl: string;
+  hostname: string;
+  /** Beispiel direkt öffnen (überspringt den simulierten Import). */
+  initialFixture?: FixtureName | undefined;
+}) {
+  const [step, setStep] = useState<Step>(initialFixture ? "draft" : "import");
+  const [reached, setReached] = useState<Step>(initialFixture ? "draft" : "import");
+  const [fixture, setFixture] = useState<FixtureName>(initialFixture ?? "verein");
+  const [site, setSite] = useState<SiteModel>(() => loadFixture(initialFixture ?? "verein"));
   const [history, setHistory] = useState<SiteModel[]>([]);
   const lastKey = useRef<string | undefined>(undefined);
   const [device, setDevice] = useState<Device>("desktop");

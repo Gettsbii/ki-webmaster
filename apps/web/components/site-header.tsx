@@ -13,6 +13,9 @@ export function SiteHeader() {
           KI-Webmaster
         </Link>
         <nav aria-label="Hauptnavigation" className="flex items-center gap-1 text-sm sm:gap-4">
+          <Link href="/#beispiele" className="px-2 text-muted-foreground hover:text-foreground">
+            Beispiele
+          </Link>
           <Link href="/#ablauf" className="hidden text-muted-foreground hover:text-foreground sm:inline">
             So funktioniert’s
           </Link>

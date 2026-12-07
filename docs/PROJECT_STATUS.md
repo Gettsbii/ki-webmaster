@@ -18,6 +18,7 @@
 
 ## Zuletzt abgeschlossen
 
+- Startseite: Bereich „Beispiele ansehen“ (auch im Kopfmenü) öffnet die drei fiktiven Beispielseiten direkt im Arbeitsbereich (`/arbeitsbereich?beispiel=verein|dj|handwerk`).
 - `website-renderer` (ADR-018): alle 10 Abschnittstypen mit Varianten, Theme → CSS, Rechtstexte als eigene Seiten, Exportprüfung; 10 Tests. Arbeitsbereich und Startseite zeigen die echte Renderer-Ausgabe im iframe. Startseite optisch überarbeitet.
 - Klickbare Vorschau als privates Claude-Artefakt „KI-Webmaster – Vorschau“ (ADR-017): `pnpm --filter @kiw/web build:preview`, danach neu veröffentlichen. Commits bleiben lokal, bis Jens einen Stand freigibt.
 - App-Rahmen (ROADMAP M1b).

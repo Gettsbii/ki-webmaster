@@ -1,5 +1,6 @@
-import { loadFixture } from "@kiw/website-schema/fixtures";
+import { FIXTURE_NAMES, type FixtureName, loadFixture } from "@kiw/website-schema/fixtures";
 import {
+  ArrowRight,
   Building2,
   Download,
   Globe,
@@ -102,6 +103,13 @@ export default function HomePage() {
               pflegen Sie Ihre Seite einfach per Sprache.
             </p>
             <UrlForm />
+            <Link
+              href="/#beispiele"
+              className="inline-flex items-center gap-1.5 font-medium text-primary text-sm hover:underline"
+            >
+              Oder direkt fertige Beispielseiten ansehen
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground text-sm">
               {["Keine erfundenen Angaben", "Export als eigene Webseite", "Für Vereine, Musiker & Betriebe"].map(
                 (t) => (
@@ -135,6 +143,21 @@ export default function HomePage() {
               Erzeugt mit dem KI-Webmaster-Renderer · Beispielverein (fiktiv)
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section id="beispiele" className="scroll-mt-20 border-b bg-muted/30">
+        <div className="mx-auto max-w-6xl px-4 py-20">
+          <h2 className="font-bold text-3xl tracking-tight">Beispiele ansehen</h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            Drei fiktive Webseiten, erzeugt mit dem KI-Webmaster. Öffnen Sie ein Beispiel, klicken Sie sich durch die
+            Seiten und passen Sie Farben, Schriften und Texte selbst an.
+          </p>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            {FIXTURE_NAMES.map((name) => (
+              <ExampleCard key={name} name={name} />
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -191,5 +214,42 @@ export default function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+const EXAMPLES: Record<FixtureName, { title: string; text: string }> = {
+  verein: { title: "Sportverein", text: "Termine, Vorstand und Mitgliedschaft" },
+  dj: { title: "DJ", text: "Pakete, Galerie und Auftrittstermine" },
+  handwerk: { title: "Tischlerei", text: "Leistungen, Referenzen und Öffnungszeiten" },
+};
+
+function ExampleCard({ name }: { name: FixtureName }) {
+  const site = loadFixture(name);
+  const { title, text } = EXAMPLES[name];
+  return (
+    <li>
+      <Link
+        href={`/arbeitsbereich?beispiel=${name}`}
+        className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
+      >
+        <div className="relative h-56 overflow-hidden border-b bg-muted">
+          <div className="pointer-events-none h-[250%] w-[250%] origin-top-left scale-[0.4]" inert>
+            <SiteFrame site={site} interactive={false} title={`Vorschau Beispiel ${title}`} />
+          </div>
+        </div>
+        <div className="flex flex-1 items-center justify-between gap-4 p-5">
+          <div>
+            <p className="font-semibold">
+              {title} <span className="font-normal text-muted-foreground text-sm">(fiktiv)</span>
+            </p>
+            <p className="text-muted-foreground text-sm">{text}</p>
+          </div>
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition group-hover:translate-x-0.5">
+            <ArrowRight className="size-4" aria-hidden />
+            <span className="sr-only">Beispiel öffnen</span>
+          </span>
+        </div>
+      </Link>
+    </li>
   );
 }

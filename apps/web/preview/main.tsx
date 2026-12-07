@@ -22,7 +22,8 @@ function Page() {
       return <ProjectsPage />;
     case "/arbeitsbereich": {
       const url = route.query.get("url") ?? "";
-      return <WorkspaceEntry key={url} url={url} />;
+      const example = route.query.get("beispiel") ?? undefined;
+      return <WorkspaceEntry key={`${url}|${example}`} url={url} example={example} />;
     }
     default:
       return <NotFound />;

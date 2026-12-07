@@ -1,3 +1,4 @@
+import { FIXTURE_NAMES, type FixtureName } from "@kiw/website-schema/fixtures";
 import Link from "next/link";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -5,7 +6,23 @@ import { Workspace } from "@/components/workspace/workspace";
 import { normalizeWebsiteUrl } from "@/lib/website-url";
 
 /** Prüft die übergebene Adresse und zeigt entweder den Arbeitsbereich oder einen verständlichen Fehler. */
-export function WorkspaceEntry({ url }: { url: string }) {
+/** Fiktive Adressen der Beispielseiten (Endung .example ist reserviert und gehört niemandem). */
+export const EXAMPLE_HOSTS: Record<FixtureName, string> = {
+  verein: "tsv-musterstadt.example",
+  dj: "beispielklang.example",
+  handwerk: "tischlerei-muster.example",
+};
+
+function asFixture(value: string | undefined): FixtureName | undefined {
+  return (FIXTURE_NAMES as readonly string[]).includes(value ?? "") ? (value as FixtureName) : undefined;
+}
+
+export function WorkspaceEntry({ url, example }: { url: string; example?: string | undefined }) {
+  const fixture = asFixture(example);
+  if (fixture) {
+    const host = EXAMPLE_HOSTS[fixture];
+    return <Workspace sourceUrl={`https://${host}/`} hostname={host} initialFixture={fixture} />;
+  }
   const result = normalizeWebsiteUrl(url);
   if (!result.ok) {
     return (
