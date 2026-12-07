@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applyChanges, type ChangeOperation } from "./changes";
-import { loadFixture } from "./fixtures.test-helper";
+import { loadFixture } from "./fixtures";
 import type { SiteModel } from "./site";
 
 const user = { actor: "user" } as const;

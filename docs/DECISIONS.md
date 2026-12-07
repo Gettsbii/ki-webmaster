@@ -139,3 +139,10 @@ Der vorgeschlagene Stack wurde auf Widersprüche und unnötige Komplexität gepr
 - **Status:** angenommen · **Datum:** 2026-12-07
 - **Kontext:** Die shadcn-Registry (`ui.shadcn.com`) ist aus der Cloud-Entwicklungsumgebung gesperrt; `shadcn init/add` schlägt dort fehl.
 - **Entscheidung:** Komponenten werden aus `github.com/shadcn-ui/ui` (Pfad `apps/v4/registry/new-york-v4/ui`) unverändert übernommen (nur Importpfad `@/lib/utils` angepasst). `components.json` ist vorhanden, damit `shadcn add` auf einem Rechner mit Registry-Zugang normal funktioniert.
+
+## ADR-016 – App-Rahmen vor Renderer, Strukturvorschau als Übergang
+
+- **Status:** angenommen · **Datum:** 2026-12-07
+- **Kontext:** Jens möchte zuerst den hochwertigen App-Rahmen (Einstieg, URL-Eingabe, Arbeitsbereich mit Vorschau-Frame) sehen und dann die Funktionen von innen einbauen (Entscheidung im Projekt-Thread, 2026-12-07). Damit ändert sich die Reihenfolge in M2 gegenüber ADR-007.
+- **Entscheidung:** Der App-Rahmen wird vor dem Renderer gebaut. Bis der Renderer existiert, zeigt die React-Komponente `StructurePreview` (`apps/web/components/preview/`) das echte `SiteModel` mit Theme-Farben und -Schriften als Strukturvorschau. Sie ist im Code als Übergangslösung markiert und in der UI als „Strukturvorschau“ beschriftet. Import-Fortschritt und KI-Entwurf laufen als sichtbar gekennzeichnete Demo mit den fiktiven Beispielmodellen; Bearbeitungen (Farben, Schriften, Ecken, Texte, Rückgängig) laufen bereits echt über `applyChanges`, aber ohne Speicherung.
+- **Folgen:** Sobald `website-renderer` existiert, ersetzt ein sandboxed `iframe` mit dem Renderer-HTML die Strukturvorschau (ADR-003 bleibt gültig: ein Renderer für Vorschau und Export). Die Beispielmodelle liegen jetzt in `packages/website-schema/fixtures/` und sind über `@kiw/website-schema/fixtures` importierbar.

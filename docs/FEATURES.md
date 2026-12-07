@@ -9,6 +9,9 @@
 
 ## Übersicht
 
+**Stand App-Rahmen (2026-12-07):** Der Arbeitsbereich `/arbeitsbereich` zeigt den Gesamtablauf. „in Arbeit“ = Oberfläche vorhanden und funktionsfähig, aber ohne Speicherung bzw. noch mit Strukturvorschau statt Renderer. „Mock“ = sichtbar als Demo gekennzeichnete Simulation (Import-Fortschritt, Beispielseite statt KI-Entwurf).
+
+
 | ID | Funktion | Prio | MS | Abhängig von | Status |
 |---|---|---|---|---|---|
 | F-001 | Registrierung per E-Mail | P0 | M3 | [DB] | offen |
@@ -26,7 +29,7 @@
 | F-013 | Projekt löschen | P1 | Ph6 | F-009 | offen |
 | F-014 | Versionshistorie | P0 | M5 | F-025 | offen |
 | F-015 | Frühere Version wiederherstellen | P1 | M5 | F-014 | offen |
-| F-016 | Webseiten-URL eingeben | P0 | M3 | F-009 | offen |
+| F-016 | Webseiten-URL eingeben | P0 | M3 | F-009 | in Arbeit |
 | F-017 | URL validieren und sicher abrufen | P0 | M3 | F-016 | offen |
 | F-018 | Bis zu fünf Unterseiten analysieren | P0 | M3 | F-017 | offen |
 | F-019 | Texte und Navigation extrahieren | P0 | M3 | F-018 | offen |
@@ -34,8 +37,8 @@
 | F-021 | Branche erkennen | P0 | M3 | F-019 | offen |
 | F-022 | Inhalte strukturieren | P0 | M3 | F-019, F-020 | offen |
 | F-023 | Fehlende/unsichere Angaben markieren | P0 | M3 | F-022 | offen |
-| F-024 | Importstatus und Fehler anzeigen | P0 | M3 | F-017, [Jobs] | offen |
-| F-025 | Strukturiertes Webseitenmodell erzeugen | P0 | M4 | [Schema], [AI], F-022 | offen |
+| F-024 | Importstatus und Fehler anzeigen | P0 | M3 | F-017, [Jobs] | Mock |
+| F-025 | Strukturiertes Webseitenmodell erzeugen | P0 | M4 | [Schema], [AI], F-022 | Mock |
 | F-026 | Branchenspezifische Seitenstruktur | P0 | M4 | F-021, F-025 | offen |
 | F-027 | Automatischer Designvorschlag | P0 | M4 | F-025 | offen |
 | F-028 | Inhalte in Komponenten überführen | P0 | M4 | F-025, [Renderer] | offen |
@@ -43,17 +46,17 @@
 | F-030 | Generierungskosten erfassen | P0 | M4 | [AI] | offen |
 | F-031 | Generierung wiederholen (Kontingent) | P1 | M4 | F-025, F-072 | offen |
 | F-032 | KI-Ausgaben per Schema validieren | P0 | M4 | [Schema], [AI] | offen |
-| F-033 | Live-Vorschau | P0 | M5 | F-029 | offen |
-| F-034 | Farben ändern | P0 | M5 | F-033 | offen |
-| F-035 | Schriftarten ändern | P0 | M5 | F-033 | offen |
+| F-033 | Live-Vorschau | P0 | M5 | F-029 | in Arbeit |
+| F-034 | Farben ändern | P0 | M5 | F-033 | in Arbeit |
+| F-035 | Schriftarten ändern | P0 | M5 | F-033 | in Arbeit |
 | F-036 | Layoutvarianten wechseln | P1 | M5 | F-033 | offen |
-| F-037 | Texte direkt bearbeiten | P0 | M5 | F-033 | offen |
+| F-037 | Texte direkt bearbeiten | P0 | M5 | F-033 | in Arbeit |
 | F-038 | Bilder austauschen | P1 | Ph6 | F-033, sichere Uploads | offen |
 | F-039 | Abschnitte hinzufügen/entfernen | P1 | M5 | F-033 | offen |
 | F-040 | Änderungswünsche per Texteingabe | P0 | M5 | [AI], F-033 | offen |
 | F-041 | KI-Änderung vor Übernahme prüfen | P0 | M5 | F-040 | offen |
-| F-042 | Änderungen rückgängig machen | P0 | M5 | F-014 | offen |
-| F-043 | Mobil-/Tablet-/Desktop-Vorschau | P0 | M2 | F-029 | offen |
+| F-042 | Änderungen rückgängig machen | P0 | M5 | F-014 | in Arbeit |
+| F-043 | Mobil-/Tablet-/Desktop-Vorschau | P0 | M2 | F-029 | in Arbeit |
 | F-044 | Vereinsveranstaltungen | P1 | M2/M4 | [Renderer] | offen |
 | F-045 | Sponsoren | P2 | Ph6 | [Renderer] | offen |
 | F-046 | Mitglieder-/Teamdarstellung | P1 | M2/M4 | [Renderer] | offen |

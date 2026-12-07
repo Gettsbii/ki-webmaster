@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIXTURE_NAMES, loadFixture } from "./fixtures.test-helper";
+import { FIXTURE_NAMES, loadFixture } from "./fixtures";
 import { migrateSite } from "./migrate";
 import { validateSite } from "./validate";
 

@@ -118,4 +118,4 @@ Vor folgenden Schritten immer Jens fragen:
 
 ## 9. Aktueller Stand
 
-Siehe `docs/PROJECT_STATUS.md`. Kurz: Architektur am 2026-12-07 freigegeben. Meilenstein M1: Monorepo und Next.js-Grundgerüst stehen; als Nächstes `website-schema` (M2).
+Siehe `docs/PROJECT_STATUS.md`. Kurz: Architektur freigegeben; Grundgerüst, `website-schema` v1 und hochwertiger App-Rahmen (Demo-Modus) stehen; als Nächstes `website-renderer` (M2).

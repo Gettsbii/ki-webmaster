@@ -121,7 +121,15 @@ Alle prüfen Sitzung, Organisationsrolle und Eingaben (Zod) serverseitig.
 
 Konflikte: Weicht `baseVersionId` von `current_version_id` ab, wird mit `VERSION_CONFLICT` abgelehnt.
 
-## 4. Web-App: Route Handler
+## 4. Web-App: Seiten (Stand)
+
+| Pfad | Zweck | Status |
+|---|---|---|
+| `/` | Landingpage mit URL-Eingabe | vorhanden |
+| `/arbeitsbereich?url=…` | Arbeitsbereich (Import, Entwurf, Bearbeiten, Export) mit Vorschau | vorhanden, Demo-Modus ohne Speicherung |
+| `/projekte` | Projektliste | Hinweisseite bis M3 |
+
+## 4a. Web-App: Route Handler
 
 | Methode/Pfad | Zweck | Schutz |
 |---|---|---|

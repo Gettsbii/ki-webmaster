@@ -1,6 +1,6 @@
 # TESTING.md – Teststrategie
 
-> Status: Vitest eingerichtet (M1, `vitest.config.ts` im Wurzelverzeichnis). `website-schema`: 45 Unit-Tests (Validierung, Faktenregel, `applyChanges`, Atomarität, Kontrast, Katalog). RLS-, E2E- und Exporttests folgen mit M3/M6.
+> Status: Vitest eingerichtet (M1, `vitest.config.ts` im Wurzelverzeichnis). `website-schema`: 45 Unit-Tests; `apps/web`: 12 Unit-Tests (URL-Prüfung, Hilfsfunktionen) (Validierung, Faktenregel, `applyChanges`, Atomarität, Kontrast, Katalog). RLS-, E2E- und Exporttests folgen mit M3/M6.
 
 ## 1. Grundsätze
 

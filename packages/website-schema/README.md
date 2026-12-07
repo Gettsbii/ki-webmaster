@@ -9,4 +9,4 @@ Webseitenmodell `SiteModel` (Schema v1) und Änderungsoperationen `ChangeOperati
 - `migrateSite(input)` – Versionsprüfung (derzeit nur v1)
 - `sectionCatalog()` – Abschnittstypen mit Varianten und Branchenempfehlungen
 
-Tests: `pnpm test` im Wurzelverzeichnis; Fixtures unter `tests/fixtures/models/`.
+Tests: `pnpm test` im Wurzelverzeichnis; fiktive Beispielmodelle unter `fixtures/` (Export `@kiw/website-schema/fixtures`).
