@@ -23,6 +23,8 @@ Mandantentrennung · Schutz von Zugangsdaten und Schlüsseln · Schutz fremder I
 - Limits für Zeit, Größe, Content-Type; Dekompressionsgrenze.
 - Drosselung je Zieldomain; `robots.txt` beachten; eindeutiger User-Agent.
 
+**Umsetzung (2026-12-07, `@kiw/crawler`):** `assertSafeUrl` (Schema, Port, Zugangsdaten, IP-Literale, lokale Namen, alle A/AAAA geprüft inkl. IPv4-gemappt, NAT64, 6to4), `nodeTransport` verbindet über festgelegtes `lookup` zur geprüften IP mit SNI/Host des Originalnamens, Weiterleitungen manuell (max. 5, jede neu geprüft), Größenlimit nach Dekompression, Zeitlimit, nur HTML, `robots.txt`, eigener User-Agent, max. 5 Seiten derselben Domain. Offen: Drosselung je Zieldomain (braucht Server/Jobs). Es gibt bewusst noch keinen öffentlichen Import-Endpunkt; der kommt mit Anmeldung und Ratenbegrenzung (Rückfrage bei Jens).
+
 ### 2.3 Prompt Injection
 - Importierte Inhalte sind **Daten**: im Prompt klar abgegrenzt, mit Hinweis, darin enthaltene Anweisungen zu ignorieren.
 - Die KI hat bei Generierung und Änderung **keine Werkzeuge mit Außenwirkung** (kein Web, keine Datenbank, kein Versand).

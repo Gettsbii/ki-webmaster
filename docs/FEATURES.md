@@ -30,11 +30,11 @@
 | F-014 | Versionshistorie | P0 | M5 | F-025 | offen |
 | F-015 | Frühere Version wiederherstellen | P1 | M5 | F-014 | offen |
 | F-016 | Webseiten-URL eingeben | P0 | M3 | F-009 | in Arbeit |
-| F-017 | URL validieren und sicher abrufen | P0 | M3 | F-016 | offen |
-| F-018 | Bis zu fünf Unterseiten analysieren | P0 | M3 | F-017 | offen |
-| F-019 | Texte und Navigation extrahieren | P0 | M3 | F-018 | offen |
-| F-020 | Bilder und Metadaten erfassen | P0 | M3 | F-018 | offen |
-| F-021 | Branche erkennen | P0 | M3 | F-019 | offen |
+| F-017 | URL validieren und sicher abrufen | P0 | M3 | F-016 | in Arbeit |
+| F-018 | Bis zu fünf Unterseiten analysieren | P0 | M3 | F-017 | in Arbeit |
+| F-019 | Texte und Navigation extrahieren | P0 | M3 | F-018 | in Arbeit |
+| F-020 | Bilder und Metadaten erfassen | P0 | M3 | F-018 | in Arbeit |
+| F-021 | Branche erkennen | P0 | M3 | F-019 | in Arbeit |
 | F-022 | Inhalte strukturieren | P0 | M3 | F-019, F-020 | offen |
 | F-023 | Fehlende/unsichere Angaben markieren | P0 | M3 | F-022 | offen |
 | F-024 | Importstatus und Fehler anzeigen | P0 | M3 | F-017, [Jobs] | Mock |

@@ -66,6 +66,8 @@ extractPage(html: string, pageUrl: string): ExtractedPage
 detectIndustry(pages: ExtractedPage[]): { value: Industry; confidence: number; signals: string[] }
 ```
 
+Implementiert 2026-12-07: `assertSafeUrl(url, resolver?)`, `safeFetch(url, opts, accept)`, `extractPage(html, url)` (ohne `detectIndustry`; die Branche bestimmt der KI-Plan), `crawlSite(url, { maxPages ≤ 5, totalTimeoutMs, timeoutMs, maxBytes, maxRedirects, resolver?, transport? }, onProgress)` → `ImportResult { startUrl, pages, combinedText, skipped }`. `combinedText` ist die Eingabe für `createPlan`. Zusätzlicher Fehlercode `IMPORT_NETWORK`.
+
 Fehlercodes (Auszug): `IMPORT_INVALID_URL`, `IMPORT_BLOCKED_ADDRESS`, `IMPORT_DNS_FAILED`, `IMPORT_TIMEOUT`, `IMPORT_TOO_LARGE`, `IMPORT_NOT_HTML`, `IMPORT_HTTP_ERROR`, `IMPORT_ROBOTS_DISALLOWED`, `IMPORT_TOO_MANY_REDIRECTS`.
 
 ### 2.4 `@kiw/ai`
