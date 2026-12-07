@@ -18,3 +18,4 @@ supabase/.temp/
 .DS_Store
 *.log
 tmp/
+next-env.d.ts

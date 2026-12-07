@@ -1,6 +1,6 @@
 # ROADMAP.md – Phasen, Meilensteine, Reihenfolge
 
-> Status: **Vorschlag, wartet auf Freigabe.** Abweichungen von der ursprünglichen Phasenliste sind in ADR-006 und ADR-007 begründet.
+> Status: **Freigegeben am 2026-12-07.** Abweichungen von der ursprünglichen Phasenliste sind in ADR-006 und ADR-007 begründet.
 
 ## 1. Gesamtphasen (Auftrag) und Zuordnung
 
@@ -20,8 +20,8 @@
 Jeder Meilenstein endet mit grünen Tests, aktualisierter Dokumentation und Commit. Die Schritte innerhalb eines Meilensteins sind etwa sitzungsgroß.
 
 ### M1 – Fundament (keine externen Konten nötig)
-1. pnpm-Monorepo, TypeScript strict, gemeinsame `tsconfig`, Vitest, Lint/Format, Skripte `typecheck/test/build`.
-2. Next.js-App in `apps/web` mit Tailwind und shadcn/ui-Grundlayout (Kopfzeile, leere Projektseite, Fehlerseite), deutsche Texte.
+1. ✅ pnpm-Monorepo, TypeScript strict, gemeinsame `tsconfig`, Vitest, Lint/Format, Skripte `typecheck/test/build`.
+2. ✅ Next.js-App in `apps/web` mit Tailwind und shadcn/ui-Grundlayout (Kopfzeile, leere Projektseite, Fehlerseite), deutsche Texte.
 3. CI-Workflow (GitHub Actions) – sobald das GitHub-Repository existiert.
 
 **Ergebnis:** `pnpm install && pnpm typecheck && pnpm test && pnpm build` grün.

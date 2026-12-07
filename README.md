@@ -2,7 +2,7 @@
 
 SaaS-Webanwendung (Arbeitstitel): bestehende Webseite per URL importieren, mit KI einen modernen, strukturierten Entwurf erzeugen, bearbeiten, als statische Webseite exportieren und später per Sprache pflegen.
 
-> **Stand:** Planungs- und Dokumentationsphase. Noch kein lauffähiger Code. Siehe [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+> **Stand:** Meilenstein M1 – Grundgerüst lauffähig (`pnpm install && pnpm dev`), Fachfunktionen folgen. Siehe [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 ## Einstieg
 
@@ -26,6 +26,14 @@ packages/deployment/       Hosting (Phase 7)
 supabase/  tests/  scripts/  docs/
 ```
 
-## Voraussetzungen (geplant)
+## Voraussetzungen
 
-Node.js 22 LTS, pnpm 10, Docker (für lokale Supabase ab Meilenstein M3).
+Node.js ≥ 22.12, pnpm 10; ab Meilenstein M3 zusätzlich Docker (lokale Supabase).
+
+## Schnellstart
+
+```
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm typecheck && pnpm lint && pnpm test && pnpm build
+```

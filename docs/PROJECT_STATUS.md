@@ -1,41 +1,36 @@
 # PROJECT_STATUS.md – Aktueller Projektstand
 
-**Stand:** 2026-12-07 · **Phase:** 1 (Projektfundament) · **Meilenstein:** M1 noch nicht begonnen
+**Stand:** 2026-12-07 · **Phase:** 1 (Projektfundament) · **Meilenstein:** M1 abgeschlossen bis auf CI
 
-## Tatsächlicher Ausgangsstand
+## Tatsächlicher Stand
 
-- Lokales Git-Repository `ki-webmaster` mit Projekt- und Dokumentationsstruktur angelegt.
-- **Es existiert noch kein lauffähiger Code.** Keine Abhängigkeiten installiert, keine Tests, kein Build.
-- Paketverzeichnisse enthalten nur eine README mit Zweck und Status.
-- Alle 84 Funktionen (F-001–F-084) haben den Status `offen`.
-- Architektur und MVP-Plan sind **Vorschläge** (ADR-001 bis ADR-013, Status „vorgeschlagen“) und warten auf Freigabe durch Jens.
-- Noch kein Remote-Repository (GitHub). Die Arbeitskopie liegt in einer Cloud-Sitzung und wird zusätzlich in den Projektdateien gesichert.
+- Architektur und MVP-Plan von Jens am 2026-12-07 **freigegeben** (ADR-001 bis ADR-013 angenommen).
+- GitHub-Repository `Gettsbii/ki-webmaster` (privat) angelegt. **Push steht noch aus:** Die Claude GitHub App ist für das Repository noch nicht freigegeben; bis dahin liegt der Stand lokal in der Cloud-Sitzung und als Sicherung in den Projektdateien.
+- Monorepo-Grundgerüst lauffähig:
+  - pnpm-Workspaces, TypeScript 7 strict (`tsconfig.base.json`), Vitest 5, Biome 2 (Lint + Format).
+  - `apps/web`: Next.js 16.5, React 19.3, Tailwind CSS 4.3, shadcn/ui (Button, Card, Badge, Alert). Seiten: Startseite, `/projekte` (sichtbar als „In Entwicklung“ gekennzeichnet, keine Attrappe), 404-Seite, Fehlerseite. Deutsch, Sprunglink „Zum Inhalt“.
+  - `pnpm typecheck`, `pnpm lint`, `pnpm test` (2 Tests), `pnpm build` sind grün.
+- Pakete unter `packages/` enthalten weiterhin nur ihre README (noch kein Code).
+- Alle Funktionen F-001–F-084: Status `offen` (Schritt 1 ist Infrastruktur, keine Backlog-Funktion).
 
 ## Zuletzt abgeschlossen
 
-- Anforderungsanalyse und Stack-Prüfung (Ergebnis in `docs/DECISIONS.md`, Abschnitt „Stack-Prüfung“).
-- Dokumentation: CLAUDE.md, README.md, PRODUCT, ARCHITECTURE, DATA_MODEL, FEATURES, ROADMAP, DECISIONS, API, SECURITY, TESTING, PROJECT_STATUS.
-- Funktions-Backlog F-001–F-084 mit Priorität, Meilenstein, Abhängigkeiten, Akzeptanzkriterien.
-- Entwurf der Kernmodelle (`SiteModel`, `ChangeOperation`, `ImportResult`) und Schnittstellen.
+- Entwicklungsschritt 1: Monorepo- und Next.js-Grundgerüst (ROADMAP M1, Punkte 1 und 2).
+- Neue Entscheidungen: ADR-014 (TypeScript 7 + Biome), ADR-015 (shadcn-Komponenten aus offiziellem Repository).
 
-## Offene Entscheidungen (Jens)
+## Offene Entscheidungen / Aufgaben für Jens
 
-1. **Freigabe der Architektur**, insbesondere der Abweichungen vom vorgeschlagenen Stack:
-   - eigener TypeScript-Renderer statt Astro im MVP (ADR-003),
-   - schlanker eigener Crawler statt Crawlee/Playwright im MVP (ADR-004),
-   - kein `packages/ui` (ADR-005),
-   - Minimal-Auth bereits im MVP (ADR-006),
-   - Schema/Renderer vor KI-Generierung (ADR-007).
-2. **GitHub-Repository:** wo es angelegt werden soll (Konto/Organisation, privat).
-3. Später: Anthropic-API-Schlüssel (ab M4), Cloud-Konten Supabase/Vercel/Inngest, konkrete Tariflimits, Steuerbehandlung, Datenübermittlung an KI-Anbieter, Hosting-Anbieter, Sprach-zu-Text-Dienst.
+1. Claude GitHub App für `ki-webmaster` freigeben, damit gepusht werden kann.
+2. Später: Anthropic-API-Schlüssel (ab M4), Cloud-Konten Supabase/Vercel/Inngest, konkrete Tariflimits, Steuerbehandlung, Datenübermittlung an KI-Anbieter, Hosting-Anbieter, Sprach-zu-Text-Dienst.
 
-## Bekannte Probleme / Risiken
+## Bekannte Probleme / Hinweise
 
-- Arbeitskopie in der Cloud-Sitzung ist nicht dauerhaft; ohne GitHub-Repository droht Verlust nach spätestens 30 Tagen (Sicherung in Projektdateien vorhanden).
+- shadcn-Registry ist aus der Cloud-Umgebung nicht erreichbar (ADR-015); neue Komponenten werden aus dem shadcn-Repository übernommen.
+- CI-Workflow (ROADMAP M1, Punkt 3) folgt nach dem ersten Push.
 - Rechtliche Themen (Urheberrecht importierter Inhalte, Pflichtangaben) siehe `docs/SECURITY.md` §3.
 
-## Nächste konkrete Schritte (nach Freigabe)
+## Nächste konkrete Schritte
 
-1. **Monorepo-Grundgerüst (M1):** pnpm-Workspaces, TypeScript strict, Vitest, Lint/Format, Next.js 16-App mit Tailwind und shadcn/ui-Grundlayout. Fertig, wenn `pnpm typecheck`, `pnpm test`, `pnpm build` grün sind.
+1. **Push + CI:** nach Freigabe der GitHub App pushen und GitHub-Actions-Workflow (typecheck, lint, test, build) anlegen.
 2. **`website-schema` v1 (M2):** Zod-Schemas für `SiteModel` und `ChangeOperation`, `validateSite`, `applyChanges`, Faktenregel, drei fiktive Fixtures, vollständige Unit-Tests.
-3. **`website-renderer` Grundversion (M2):** HTML-Builder mit Escaping, Theme-CSS, sechs Basisabschnitte (Hero, Text, Leistungen, Galerie, Öffnungszeiten, Kontakt), Skript `pnpm render:fixture`, Snapshot-Tests. Fertig, wenn eine Fixture-Seite lokal ohne App im Browser läuft.
+3. **`website-renderer` Grundversion (M2):** HTML-Builder mit Escaping, Theme-CSS, sechs Basisabschnitte, Skript `pnpm render:fixture`, Snapshot-Tests.

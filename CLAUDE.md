@@ -57,24 +57,33 @@ Hinweis: Ein separates `packages/ui` wurde bewusst nicht angelegt (siehe ADR-005
 
 ## 5. Wichtige Befehle
 
-> Stand: Das Code-Grundgerüst existiert noch nicht. Die folgenden Befehle sind **geplant** und werden mit Entwicklungsschritt 1 eingerichtet. Diesen Hinweis entfernen, sobald sie funktionieren.
+Verfügbar:
 
 ```
 pnpm install            Abhängigkeiten installieren
-pnpm dev                SaaS-App lokal starten (apps/web)
-pnpm typecheck          TypeScript-Prüfung aller Pakete
-pnpm lint               Linting
-pnpm test               Unit- und Integrationstests (Vitest)
-pnpm test:e2e           End-to-End-Tests (Playwright)
+pnpm dev                SaaS-App lokal starten (apps/web, http://localhost:3000)
+pnpm typecheck          TypeScript-Prüfung aller Pakete (TypeScript 7, tsc)
+pnpm lint               Linting + Formatprüfung (Biome)
+pnpm format             Formatierung anwenden (Biome)
+pnpm test               Unit-Tests (Vitest)
 pnpm build              Produktions-Build
-supabase start          Lokale Supabase-Instanz (Docker)
-supabase db reset       Lokale DB neu aufsetzen inkl. Migrationen und Seed
 ```
+
+Geplant (noch nicht eingerichtet):
+
+```
+pnpm test:e2e           End-to-End-Tests (Playwright) – ab M3
+supabase start          Lokale Supabase-Instanz (Docker) – ab M3
+supabase db reset       Lokale DB neu aufsetzen inkl. Migrationen und Seed – ab M3
+```
+
+Hinweise: shadcn/ui-Komponenten liegen in `apps/web/components/ui` und werden nicht von Biome formatiert (Originalstand). Die shadcn-Registry ist aus der Cloud-Entwicklungsumgebung nicht erreichbar; Komponenten wurden aus dem offiziellen Repository `shadcn-ui/ui` (Stil new-york-v4) übernommen.
 
 ## 6. Konventionen
 
 - **Sprache:** Dokumentation, UI-Texte und Commit-Nachrichten auf Deutsch. Code-Bezeichner (Variablen, Funktionen, Typen, Tabellen) auf Englisch.
 - **TypeScript:** `strict: true`, kein `any` ohne begründeten Kommentar, keine stillen `as`-Casts auf externe Daten – stattdessen Zod-Parsing.
+- **Lint/Format:** Biome (ersetzt ESLint + Prettier, siehe ADR-014).
 - **Paketmanager:** pnpm-Workspaces. Neue Abhängigkeiten nur mit Begründung; vor der Installation aktuelle Dokumentation und Kompatibilität prüfen und in `docs/DECISIONS.md` vermerken, wenn sie architekturrelevant sind.
 - **Fehler:** Fachliche Fehler als typisierte Ergebnisse (`{ ok: false, error: { code, message } }`), nicht als ungefangene Exceptions über Paketgrenzen. Benutzermeldungen verständlich und auf Deutsch.
 - **Mocks:** Jede Mock- oder Platzhalterfunktion wird im Code mit `// MOCK:` kommentiert, in der UI sichtbar gekennzeichnet (z. B. Badge „Demo“) und in `docs/FEATURES.md` mit Status `Mock` geführt. Keine Platzhalter, die wie fertige Funktionen wirken.
@@ -109,4 +118,4 @@ Vor folgenden Schritten immer Jens fragen:
 
 ## 9. Aktueller Stand
 
-Siehe `docs/PROJECT_STATUS.md`. Kurz: Phase 1 (Projektfundament) – Dokumentation und Planung erstellt, Architektur wartet auf Freigabe, noch kein lauffähiger Code.
+Siehe `docs/PROJECT_STATUS.md`. Kurz: Architektur am 2026-12-07 freigegeben. Meilenstein M1: Monorepo und Next.js-Grundgerüst stehen; als Nächstes `website-schema` (M2).

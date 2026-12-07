@@ -1,6 +1,6 @@
 # TESTING.md – Teststrategie
 
-> Status: **Strategie festgelegt, Testinfrastruktur noch nicht eingerichtet** (folgt in M1).
+> Status: Vitest eingerichtet (M1, `vitest.config.ts` im Wurzelverzeichnis). RLS-, E2E- und Exporttests folgen mit M3/M6.
 
 ## 1. Grundsätze
 
@@ -40,7 +40,9 @@
 
 **Export (F-060):** fehlendes Asset → Fehler; Verweis auf SaaS-Domain → Fehler; fehlendes Impressum → Warnung.
 
-## 5. Ausführung (geplant, ab M1)
+## 5. Ausführung
+
+Verfügbar: `pnpm test` (Unit-Tests aller Pakete). Die übrigen Befehle sind geplant:
 
 ```
 pnpm test              # Unit + Snapshot + Integration ohne externe Dienste

@@ -1,6 +1,6 @@
 # ARCHITECTURE.md – Systemarchitektur
 
-> Status: **Vorschlag, wartet auf Freigabe.** Begründungen und Alternativen in `docs/DECISIONS.md`.
+> Status: **Freigegeben am 2026-12-07.** Begründungen und Alternativen in `docs/DECISIONS.md`.
 
 ## 1. Überblick
 
@@ -138,8 +138,9 @@ proposeChanges(input: ChangeRequestInput): Promise<Result<ChangeProposal, AiErro
 | Bereich | Technologie | Hinweis |
 |---|---|---|
 | Laufzeit | Node.js 22 LTS | |
-| SaaS-App | Next.js 16 (App Router), React, TypeScript strict | aktuelle Minor-Version bei Installation prüfen |
-| UI | Tailwind CSS v4, shadcn/ui | nur SaaS-App |
+| SaaS-App | Next.js 16.5 (App Router), React 19.3, TypeScript 7 strict | installiert (M1) |
+| UI | Tailwind CSS 4.3, shadcn/ui (new-york-v4, Radix) | installiert (M1), nur SaaS-App |
+| Lint/Format | Biome 2.6 | installiert (M1), ADR-014 |
 | Validierung | Zod v4 | JSON-Schema-Ableitung für KI |
 | Auth/DB/Storage | Supabase (CLI lokal, `@supabase/ssr`) | |
 | KI | `@anthropic-ai/sdk` | Modell per ENV |
@@ -147,5 +148,5 @@ proposeChanges(input: ChangeRequestInput): Promise<Result<ChangeProposal, AiErro
 | Crawler | Node `fetch` + HTML-Parser (Kandidat cheerio) | ADR-004 |
 | Renderer | eigener Code | ADR-003 |
 | ZIP | Kandidat `fflate` | vor Installation prüfen |
-| Tests | Vitest, Playwright Test | |
+| Tests | Vitest 5 (installiert, M1), Playwright Test (ab M3) | |
 | Zahlungen | Stripe (Phase 6) | |
