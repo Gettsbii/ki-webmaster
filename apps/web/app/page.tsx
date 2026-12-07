@@ -1,188 +1,250 @@
-import { FIXTURE_NAMES, type FixtureName, loadFixture } from "@kiw/website-schema/fixtures";
-import { ArrowRight, Building2, Hammer, Headphones, Music, ShieldCheck, Store, Users } from "lucide-react";
+import { FIXTURE_NAMES, type FixtureName } from "@kiw/website-schema/fixtures";
+import {
+  ArrowRight,
+  FileSearch,
+  Hammer,
+  Headphones,
+  ListChecks,
+  MessageSquareText,
+  Mic,
+  Music,
+  PackageOpen,
+  ShieldCheck,
+  Store,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { Composer } from "@/components/composer";
-import { ScaledSite } from "@/components/preview/scaled-site";
+import { ProductShowcase } from "@/components/product-showcase";
 
-const STATIONS = [
-  { title: "Adresse und Wünsche", text: "Sie nennen Ihre alte Webseite und sagen, was besser werden soll." },
-  { title: "Inhalte lesen", text: "Texte, Kontaktdaten, Termine und Leistungen werden erfasst." },
-  { title: "Plan freigeben", text: "Sie sehen Seiten, Gestaltung und was fehlt – und entscheiden." },
-  { title: "Seiten entstehen", text: "Seite für Seite live in der Vorschau, jede Angabe geprüft." },
-  { title: "Anpassen und mitnehmen", text: "Farben, Schriften, Texte ändern; später als eigene Webseite exportieren." },
-];
+const EXAMPLES: Record<FixtureName, string> = {
+  verein: "Sportverein",
+  dj: "DJ",
+  handwerk: "Tischlerei",
+};
 
 const AUDIENCES = [
-  { icon: Users, title: "Vereine", text: "Termine, Vorstand und Mitgliedschaft auf einen Blick." },
-  { icon: Music, title: "Musiker", text: "Auftritte, Hörproben und Presseinfos an einem Ort." },
-  { icon: Headphones, title: "DJs", text: "Pakete, Bilder und Booking mit starkem Auftritt." },
-  { icon: Hammer, title: "Handwerk", text: "Leistungen, Referenzen und Öffnungszeiten, die Vertrauen schaffen." },
-  { icon: Store, title: "Kleinbetriebe", text: "Schnell online mit allem, was Kundschaft sucht." },
+  { icon: Users, label: "Vereine" },
+  { icon: Music, label: "Musiker" },
+  { icon: Headphones, label: "DJs" },
+  { icon: Hammer, label: "Handwerk" },
+  { icon: Store, label: "Kleinbetriebe" },
 ];
 
-const EXAMPLES: Record<FixtureName, { title: string; text: string }> = {
-  verein: { title: "Sportverein", text: "Termine, Vorstand, Mitgliedschaft" },
-  dj: { title: "DJ", text: "Pakete, Galerie, Auftritte" },
-  handwerk: { title: "Tischlerei", text: "Leistungen, Referenzen, Öffnungszeiten" },
-};
+const FEATURES = [
+  {
+    icon: FileSearch,
+    title: "Liest Ihre bisherige Seite",
+    text: "Texte, Leistungen, Termine und Kontaktdaten werden erfasst und sauber geordnet.",
+    wide: true,
+  },
+  {
+    icon: ShieldCheck,
+    title: "Nichts wird erfunden",
+    text: "Jede Telefonnummer, jeder Termin und jeder Preis wird mit Ihrem Original abgeglichen.",
+  },
+  {
+    icon: ListChecks,
+    title: "Erst der Plan, dann der Bau",
+    text: "Sie sehen Seiten, Gestaltung und Lücken – und geben frei.",
+  },
+  {
+    icon: MessageSquareText,
+    title: "Ändern im Gespräch",
+    text: "„Wärmere Farben“, „kürzere Überschrift“ – der Assistent setzt es live um, jederzeit rückgängig.",
+    wide: true,
+  },
+  {
+    icon: PackageOpen,
+    title: "Gehört Ihnen",
+    text: "Export als eigenständige, schnelle Webseite. Ohne Bindung.",
+  },
+  {
+    icon: Mic,
+    title: "Bald per Sprache",
+    text: "„Trag den Termin am Samstag ein“ – und die Seite ist aktuell.",
+    soon: true,
+  },
+];
+
+const STEPS = [
+  { title: "Adresse und Wünsche", text: "Alte Webseite nennen und sagen, was besser werden soll." },
+  { title: "Plan freigeben", text: "Claude zeigt, was gefunden wurde und wie die neue Seite aufgebaut wird." },
+  {
+    title: "Live entstehen lassen",
+    text: "Seite für Seite in der Vorschau, danach per Chat verfeinern und exportieren.",
+  },
+];
+
+function Aurora({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}>
+      <div className="aurora-blob top-[-18%] left-[8%] size-[46rem] bg-[#5a49ee]" />
+      <div
+        className="aurora-blob top-[-8%] right-[2%] size-[38rem] bg-[#2a7bff]"
+        style={{ animationDelay: "-6s", animationDuration: "22s" }}
+      />
+      <div
+        className="aurora-blob top-[22%] left-[38%] size-[30rem] bg-[#c04bff] opacity-35"
+        style={{ animationDelay: "-11s", animationDuration: "26s" }}
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.045)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_30%,black,transparent)]" />
+      <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent to-background" />
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
-      {/* Einstieg: Titel, Versprechen, großes Eingabefeld */}
-      <section id="start" className="relative scroll-mt-14 overflow-hidden">
-        <div
-          aria-hidden
-          className="-z-10 absolute inset-0 bg-[linear-gradient(to_right,#1240e00d_1px,transparent_1px),linear-gradient(to_bottom,#1240e00d_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
-        />
-        <div className="mx-auto max-w-[1240px] px-4 pt-14 pb-12 sm:px-6 lg:pt-20">
-          <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-            <h1 className="max-w-[15ch] text-balance font-semibold text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.02]">
-              Aus Ihrer alten Webseite wird eine neue.
-            </h1>
-            <div className="space-y-4 pb-2 text-[17px] text-muted-foreground">
-              <p>
-                Adresse eingeben, Wünsche dazuschreiben – der KI-Webmaster liest Ihre Inhalte, macht einen Plan und baut
-                die Seiten vor Ihren Augen. Für Vereine, Musiker, DJs und kleine Betriebe.
-              </p>
-              <p className="flex items-center gap-2 text-foreground text-sm">
-                <ShieldCheck className="size-4 text-primary" aria-hidden />
-                Keine erfundenen Kontaktdaten, Termine oder Preise.
-              </p>
-            </div>
+      {/* Einstieg */}
+      <section id="start" className="relative isolate scroll-mt-14 overflow-hidden">
+        <Aurora />
+        <div className="mx-auto max-w-[1240px] px-4 pt-20 pb-16 text-center sm:px-6 lg:pt-28">
+          <p className="rise mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pr-3 pl-1 text-[12.5px] text-foreground/80 backdrop-blur">
+            <span className="relative overflow-hidden rounded-full bg-brand-gradient px-2 py-0.5 font-medium text-[11px] text-white">
+              <span className="shimmer absolute inset-0" aria-hidden />
+              Neu
+            </span>
+            Webseiten-Neustart mit Claude
+          </p>
+          <h1
+            className="rise mx-auto mt-7 max-w-[14ch] text-balance font-semibold text-[clamp(2.9rem,7.6vw,6.2rem)] leading-[0.98] tracking-[-0.045em]"
+            style={{ animationDelay: "80ms" }}
+          >
+            Ihre Webseite. <span className="text-gradient">Neu erfunden.</span>
+          </h1>
+          <p
+            className="rise mx-auto mt-6 max-w-[38rem] text-pretty text-[17px] text-muted-foreground leading-relaxed sm:text-lg"
+            style={{ animationDelay: "160ms" }}
+          >
+            Adresse eingeben, Wünsche dazuschreiben – der KI-Webmaster liest Ihre Inhalte, plant mit Ihnen und baut die
+            neue Seite live vor Ihren Augen.
+          </p>
+          <div className="rise mx-auto mt-10 max-w-[760px]" style={{ animationDelay: "240ms" }}>
+            <Composer />
           </div>
-          <Composer className="mt-10" />
-          <p className="px-2 text-muted-foreground text-xs">
-            Früher Entwicklungsstand: Der automatische Abruf per Adresse folgt mit dem eigenen Server. Bis dahin fügen
-            Sie den Text Ihrer Seite im nächsten Schritt ein.
+          <p className="mx-auto max-w-[760px] px-2 text-[12.5px] text-muted-foreground">
+            Oder ein fertiges Beispiel öffnen:{" "}
+            {FIXTURE_NAMES.map((name, i) => (
+              <span key={name}>
+                {i > 0 && <span aria-hidden> · </span>}
+                <Link
+                  href={`/arbeitsbereich?beispiel=${name}`}
+                  className="text-foreground/85 underline decoration-white/20 underline-offset-4 transition hover:decoration-[#8b7dff]"
+                >
+                  {EXAMPLES[name]}
+                </Link>
+              </span>
+            ))}
+            <span className="block pt-1 text-muted-foreground/70">
+              Früher Entwicklungsstand: Den Text Ihrer Seite fügen Sie im nächsten Schritt noch selbst ein.
+            </span>
           </p>
         </div>
-      </section>
 
-      {/* Bühne: echte, vom Renderer erzeugte Beispielseiten */}
-      <section id="beispiele" className="scroll-mt-14 bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="max-w-[18ch] font-semibold text-[clamp(1.9rem,3.6vw,2.9rem)] leading-[1.05]">
-              So sehen die neuen Seiten aus.
-            </h2>
-            <p className="max-w-md text-[17px] text-white/80">
-              Drei fiktive Beispiele, erzeugt mit demselben Baukasten. Öffnen Sie eines und ändern Sie Farben, Schriften
-              und Texte selbst.
-            </p>
-          </div>
-          <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {FIXTURE_NAMES.map((name) => {
-              const { title, text } = EXAMPLES[name];
-              return (
-                <li key={name} className="min-w-0">
-                  <Link
-                    href={`/arbeitsbereich?beispiel=${name}`}
-                    className="group block overflow-hidden rounded-2xl bg-white text-foreground shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/20 transition duration-300 hover:-translate-y-1"
-                  >
-                    <div className="flex items-center gap-1.5 border-b bg-muted px-3 py-2" aria-hidden>
-                      <span className="size-2 rounded-full bg-foreground/15" />
-                      <span className="size-2 rounded-full bg-foreground/15" />
-                      <span className="size-2 rounded-full bg-foreground/15" />
-                    </div>
-                    <div className="aspect-[4/3.4]">
-                      <ScaledSite site={loadFixture(name)} title={`Beispiel ${title} (fiktiv)`} />
-                    </div>
-                    <div className="flex items-center justify-between gap-3 border-t px-5 py-4">
-                      <div className="min-w-0">
-                        <p className="font-display font-semibold">
-                          {title} <span className="font-normal font-sans text-muted-foreground text-sm">fiktiv</span>
-                        </p>
-                        <p className="truncate text-muted-foreground text-sm">{text}</p>
-                      </div>
-                      <span className="inline-flex shrink-0 items-center gap-1 font-medium text-primary text-sm">
-                        Öffnen <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      {/* Ablauf als Linie mit Stationen */}
-      <section id="ablauf" className="scroll-mt-14">
-        <div className="mx-auto max-w-[1240px] px-4 py-20 sm:px-6">
-          <h2 className="max-w-[20ch] font-semibold text-[clamp(1.9rem,3.6vw,2.9rem)] leading-[1.05]">
-            Vom Link zur fertigen Seite in fünf Stationen.
-          </h2>
-          <ol className="relative mt-14 grid gap-10 md:grid-cols-5 md:gap-6">
-            <span
-              aria-hidden
-              className="absolute top-[11px] bottom-[11px] left-[11px] w-1 rounded-full bg-primary md:top-[11px] md:right-[8%] md:bottom-auto md:left-[11px] md:h-1 md:w-auto"
-            />
-            {STATIONS.map((s, i) => (
-              <li key={s.title} className="relative grid grid-cols-[24px_1fr] gap-4 md:grid-cols-1 md:gap-5">
-                <span
-                  className={`relative z-10 size-6 rounded-full border-4 border-primary ${i === STATIONS.length - 1 ? "bg-signal" : "bg-background"}`}
-                  aria-hidden
-                />
-                <div>
-                  <h3 className="font-semibold text-lg leading-snug">{s.title}</h3>
-                  <p className="mt-1.5 text-muted-foreground">{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        {/* 3D-Produktansicht */}
+        <div className="px-4 pb-24 sm:px-6">
+          <ProductShowcase />
         </div>
       </section>
 
       {/* Zielgruppen */}
-      <section className="bg-secondary">
-        <div className="mx-auto max-w-[1240px] px-4 py-20 sm:px-6">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]">
-            <h2 className="font-semibold text-[clamp(1.9rem,3.6vw,2.6rem)] leading-[1.05]">
-              Gemacht für alle ohne Agentur.
+      <section aria-label="Für wen" className="border-white/[0.06] border-y bg-white/[0.015]">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-center gap-x-10 gap-y-4 px-4 py-7 text-muted-foreground text-sm sm:px-6">
+          <span className="text-muted-foreground/70 text-xs uppercase tracking-[0.18em]">Gemacht für</span>
+          {AUDIENCES.map(({ icon: Icon, label }) => (
+            <span key={label} className="inline-flex items-center gap-2 text-foreground/75">
+              <Icon className="size-4 text-[#a99dff]" aria-hidden />
+              {label}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* Funktionen als Bento-Raster */}
+      <section id="funktionen" className="relative scroll-mt-14">
+        <div className="mx-auto max-w-[1240px] px-4 py-28 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-gradient font-medium text-sm">Funktionen</p>
+            <h2 className="mt-3 text-balance font-semibold text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.04] tracking-[-0.035em]">
+              Professionell wie eine Agentur. Einfach wie ein Gespräch.
             </h2>
-            <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {AUDIENCES.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-background text-primary shadow-xs">
-                    <Icon className="size-5" aria-hidden />
+          </div>
+          <ul className="mt-16 grid gap-4 md:grid-cols-3">
+            {FEATURES.map(({ icon: Icon, title, text, wide, soon }) => (
+              <li
+                key={title}
+                className={`glass hairline-gradient group relative overflow-hidden rounded-3xl p-7 transition duration-300 hover:-translate-y-0.5 ${wide ? "md:col-span-2" : ""}`}
+              >
+                <div
+                  aria-hidden
+                  className="-top-24 -right-24 absolute size-56 rounded-full bg-[#6a5af9]/20 opacity-0 blur-3xl transition duration-500 group-hover:opacity-100"
+                />
+                <span className="grid size-11 place-items-center rounded-2xl bg-brand-gradient text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_10px_24px_-10px_rgb(106_90_249/0.9)]">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <h3 className="mt-6 flex items-center gap-2 font-semibold text-xl tracking-[-0.02em]">
+                  {title}
+                  {soon && (
+                    <span className="rounded-full border border-white/10 px-2 py-0.5 font-medium font-sans text-[11px] text-muted-foreground tracking-normal">
+                      geplant
+                    </span>
+                  )}
+                </h3>
+                <p className="mt-2 max-w-md text-muted-foreground leading-relaxed">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Ablauf */}
+      <section id="ablauf" className="relative scroll-mt-14 overflow-hidden">
+        <div
+          aria-hidden
+          className="-translate-x-1/2 absolute top-0 left-1/2 h-px w-[80%] bg-gradient-to-r from-transparent via-[#8b7dff]/50 to-transparent"
+        />
+        <div className="mx-auto max-w-[1240px] px-4 py-28 sm:px-6">
+          <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+            <div>
+              <p className="text-gradient font-medium text-sm">Ablauf</p>
+              <h2 className="mt-3 max-w-[14ch] font-semibold text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.04] tracking-[-0.035em]">
+                Drei Schritte zur neuen Seite.
+              </h2>
+            </div>
+            <ol className="space-y-4">
+              {STEPS.map((s, i) => (
+                <li key={s.title} className="glass flex gap-6 rounded-3xl p-6 sm:p-7">
+                  <span className="text-gradient font-display font-semibold text-5xl leading-none tracking-[-0.05em]">
+                    0{i + 1}
                   </span>
                   <div>
-                    <h3 className="font-semibold">{title}</h3>
-                    <p className="mt-1 text-muted-foreground">{text}</p>
+                    <h3 className="font-semibold text-xl tracking-[-0.02em]">{s.title}</h3>
+                    <p className="mt-1.5 text-muted-foreground leading-relaxed">{s.text}</p>
                   </div>
                 </li>
               ))}
-              <li className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-background text-primary shadow-xs">
-                  <Building2 className="size-5" aria-hidden />
-                </span>
-                <div>
-                  <h3 className="font-semibold">Ihre Seite gehört Ihnen</h3>
-                  <p className="mt-1 text-muted-foreground">Export als eigenständige Webseite, ohne Bindung an uns.</p>
-                </div>
-              </li>
-            </ul>
+            </ol>
           </div>
         </div>
       </section>
 
       {/* Abschluss */}
-      <section className="bg-foreground text-background">
-        <div className="mx-auto flex max-w-[1240px] flex-col items-start gap-8 px-4 py-20 sm:px-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="max-w-[16ch] font-semibold text-[clamp(2rem,4vw,3.2rem)] leading-[1.03]">
-              Bereit für die neue Seite?
-            </h2>
-            <p className="mt-4 max-w-lg text-[17px] text-background/70">
-              Später pflegen Sie Ihre Webseite einfach per Sprache: „Füge den Termin am Samstag hinzu“ – fertig.
-            </p>
-          </div>
+      <section className="px-4 pb-24 sm:px-6">
+        <div className="hairline-gradient relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[32px] px-6 py-20 text-center sm:py-24">
+          <Aurora className="opacity-80" />
+          <h2 className="mx-auto max-w-[16ch] text-balance font-semibold text-[clamp(2.2rem,5vw,4.2rem)] leading-[1.02] tracking-[-0.04em]">
+            Bereit für Ihre <span className="text-gradient">neue Seite?</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-lg text-lg text-muted-foreground">
+            In wenigen Minuten vom alten Auftritt zum modernen Entwurf.
+          </p>
           <Link
             href="/#start"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-background px-6 font-medium text-foreground transition hover:bg-secondary"
+            className="mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-7 font-medium text-background shadow-[0_0_0_1px_rgb(255_255_255/0.2),0_18px_40px_-12px_rgb(139_125_255/0.8)] transition hover:bg-white"
           >
-            Adresse eingeben <ArrowRight className="size-4" aria-hidden />
+            Jetzt Adresse eingeben <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
       </section>

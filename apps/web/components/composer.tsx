@@ -47,10 +47,11 @@ export function Composer({ className }: { className?: string }) {
 
   return (
     <form onSubmit={submit} noValidate className={cn("w-full", className)}>
-      <div className="rounded-[22px] bg-gradient-to-b from-primary/35 to-primary/5 p-[1.5px] shadow-[0_24px_60px_-28px_rgb(18_64_224/0.55)]">
-        <div className="rounded-[20.5px] bg-background">
-          <div className="flex items-center gap-3 border-b px-5 py-3.5">
-            <Globe className="size-5 shrink-0 text-primary" aria-hidden />
+      <div className="glow-ring rounded-[24px]">
+        <div className="glow-ring-spinner" aria-hidden />
+        <div className="rounded-[23px] bg-[#0b0d18] text-left backdrop-blur-xl">
+          <div className="flex items-center gap-3 border-white/[0.07] border-b px-5 py-4">
+            <Globe className="size-5 shrink-0 text-[#a99dff]" aria-hidden />
             <label htmlFor={urlId} className="sr-only">
               Adresse Ihrer bestehenden Webseite
             </label>
@@ -79,16 +80,16 @@ export function Composer({ className }: { className?: string }) {
             onChange={(e) => setWish(e.target.value.slice(0, 1000))}
             rows={3}
             placeholder="Was soll die neue Seite besser machen? Zum Beispiel: mehr Platz für Termine, ruhigere Farben, ein Bereich für Sponsoren …"
-            className="block w-full resize-none bg-transparent px-5 pt-4 pb-2 text-[16px] leading-relaxed outline-none placeholder:text-muted-foreground/80"
+            className="block w-full resize-none bg-transparent px-5 pt-4 pb-2 text-[15.5px] leading-relaxed outline-none placeholder:text-muted-foreground/70"
           />
-          <div className="flex flex-wrap items-end justify-between gap-3 px-4 pb-4">
+          <div className="flex flex-col gap-3 px-4 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <ul className="flex min-w-0 flex-1 flex-wrap gap-1.5" aria-label="Vorschläge">
-              {SUGGESTIONS.map((s) => (
-                <li key={s}>
+              {SUGGESTIONS.map((s, i) => (
+                <li key={s} className={i > 2 ? "hidden sm:block" : undefined}>
                   <button
                     type="button"
                     onClick={() => addSuggestion(s)}
-                    className="inline-flex items-center gap-1 rounded-full border bg-muted/60 px-2.5 py-1 text-[13px] text-muted-foreground transition hover:border-primary/40 hover:bg-secondary hover:text-foreground"
+                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[12.5px] text-muted-foreground transition hover:border-[#8b7dff]/50 hover:bg-[#8b7dff]/10 hover:text-foreground"
                   >
                     <Plus className="size-3" aria-hidden /> {s}
                   </button>
@@ -98,7 +99,7 @@ export function Composer({ className }: { className?: string }) {
             <button
               type="submit"
               disabled={pending}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary pr-2 pl-5 font-medium text-primary-foreground transition hover:bg-cobalt-deep disabled:opacity-70"
+              className="bg-brand-gradient inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full pr-2 pl-5 font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_10px_30px_-10px_rgb(106_90_249/0.9)] transition hover:brightness-110 disabled:opacity-70"
             >
               {pending ? "Wird geöffnet …" : "Webseite erstellen"}
               <span className="grid size-7 place-items-center rounded-full bg-white/20">
@@ -108,7 +109,7 @@ export function Composer({ className }: { className?: string }) {
           </div>
         </div>
       </div>
-      <p id={`${urlId}-error`} role="alert" className="mt-2 min-h-5 px-2 text-destructive text-sm">
+      <p id={`${urlId}-error`} role="alert" className="mt-2 min-h-5 px-2 text-left text-destructive text-sm">
         {error}
       </p>
     </form>

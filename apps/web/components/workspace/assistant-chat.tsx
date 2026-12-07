@@ -100,14 +100,14 @@ export function AssistantChat({
   const lastApplied = [...messages].reverse().find((m) => m.applied)?.id;
 
   return (
-    <div className="border-t bg-background">
+    <div className="border-t bg-[#090b15]">
       {messages.length > 0 && (
         <ol ref={listRef} className="max-h-60 space-y-3 overflow-y-auto px-4 pt-4" aria-live="polite">
           {messages.map((m) =>
             m.role === "user" ? (
               <li
                 key={m.id}
-                className="ml-8 rounded-2xl rounded-br-md bg-primary px-3.5 py-2 text-primary-foreground text-sm"
+                className="ml-8 rounded-2xl rounded-br-md bg-brand-gradient px-3.5 py-2 text-sm text-white"
               >
                 {m.text}
               </li>
@@ -160,7 +160,7 @@ export function AssistantChat({
             ))}
           </ul>
         )}
-        <div className="rounded-2xl border bg-background shadow-[0_8px_30px_-18px_rgb(11_13_23/0.35)] focus-within:border-primary/50 focus-within:ring-[3px] focus-within:ring-primary/15">
+        <div className="rounded-2xl border bg-white/[0.03] shadow-[0_8px_30px_-18px_rgb(0_0_0/0.8)] focus-within:border-primary/50 focus-within:ring-[3px] focus-within:ring-primary/15">
           <label htmlFor={inputId} className="sr-only">
             Änderungswunsch an Claude
           </label>
@@ -182,7 +182,7 @@ export function AssistantChat({
               type="submit"
               disabled={busy || !text.trim()}
               aria-label="Wunsch senden"
-              className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:bg-cobalt-deep disabled:opacity-40"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-gradient text-white transition hover:brightness-110 disabled:opacity-40"
             >
               {busy ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden />

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="de">
+    <html lang="de" className="dark">
       <body className="flex min-h-dvh flex-col">
         <a
           href="#inhalt"

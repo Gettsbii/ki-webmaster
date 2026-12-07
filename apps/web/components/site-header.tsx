@@ -1,44 +1,39 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
-import { Button } from "@/components/ui/button";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-white/[0.06] border-b bg-background/55 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 font-display font-semibold text-[17px] tracking-tight">
-          <BrandMark />
+        <Link href="/" className="flex items-center gap-2.5 font-display font-semibold text-[16px] tracking-tight">
+          <BrandMark className="size-6" />
           KI-Webmaster
         </Link>
-        <nav aria-label="Hauptnavigation" className="flex items-center gap-1 text-sm">
+        <nav aria-label="Hauptnavigation" className="flex items-center gap-1 text-[13.5px]">
           <Link
-            href="/#beispiele"
-            className="hidden rounded-md px-3 py-2 text-muted-foreground hover:text-foreground sm:inline"
+            href="/#funktionen"
+            className="hidden rounded-full px-3 py-1.5 text-muted-foreground transition hover:text-foreground md:inline"
           >
-            Beispiele
+            Funktionen
           </Link>
           <Link
             href="/#ablauf"
-            className="hidden rounded-md px-3 py-2 text-muted-foreground hover:text-foreground md:inline"
+            className="hidden rounded-full px-3 py-1.5 text-muted-foreground transition hover:text-foreground md:inline"
           >
-            So funktioniert’s
+            Ablauf
           </Link>
           <Link
             href="/projekte"
-            className="hidden rounded-md px-3 py-2 text-muted-foreground hover:text-foreground sm:inline"
+            className="hidden rounded-full px-3 py-1.5 text-muted-foreground transition hover:text-foreground sm:inline"
           >
             Projekte
           </Link>
-          <Button
-            asChild
-            size="sm"
-            className="ml-1 rounded-full bg-foreground px-4 text-background hover:bg-foreground/90"
+          <Link
+            href="/#start"
+            className="ml-2 inline-flex h-8 items-center rounded-full bg-foreground px-4 font-medium text-background text-[13px] shadow-[0_0_0_1px_rgb(255_255_255/0.2),0_8px_24px_-8px_rgb(139_125_255/0.7)] transition hover:bg-white"
           >
-            <Link href="/#start">
-              <span className="sm:hidden">Starten</span>
-              <span className="hidden sm:inline">Webseite erstellen</span>
-            </Link>
-          </Button>
+            Jetzt starten
+          </Link>
         </nav>
       </div>
     </header>

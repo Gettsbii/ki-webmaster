@@ -32,7 +32,7 @@ export function PlanView({ gen }: { gen: Generation }) {
       <div className="grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border bg-background p-6 shadow-sm">
           <h3 className="flex items-center gap-2 font-semibold">
-            <CheckCircle2 className="size-4 text-emerald-600" aria-hidden /> Gefunden
+            <CheckCircle2 className="size-4 text-emerald-400" aria-hidden /> Gefunden
           </h3>
           <ul className="mt-3 space-y-2 text-sm">
             {plan.found.map((f) => (
@@ -45,11 +45,14 @@ export function PlanView({ gen }: { gen: Generation }) {
           {plan.missing.length > 0 && (
             <>
               <h3 className="mt-5 flex items-center gap-2 font-semibold">
-                <AlertTriangle className="size-4 text-amber-600" aria-hidden /> Fehlt oder unklar
+                <AlertTriangle className="size-4 text-amber-400" aria-hidden /> Fehlt oder unklar
               </h3>
               <ul className="mt-2 flex flex-wrap gap-2 text-sm">
                 {plan.missing.map((m) => (
-                  <li key={m} className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-amber-900">
+                  <li
+                    key={m}
+                    className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-amber-200"
+                  >
                     {m}
                   </li>
                 ))}

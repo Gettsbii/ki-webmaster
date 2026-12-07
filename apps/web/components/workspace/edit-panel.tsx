@@ -115,7 +115,7 @@ export function EditPanel({
           ))}
         </div>
         {contrast.map((w) => (
-          <p key={w.message} className="flex gap-2 text-amber-800 text-xs">
+          <p key={w.message} className="flex gap-2 text-amber-200 text-xs">
             <AlertTriangle className="size-3.5 shrink-0" aria-hidden /> {w.message}
           </p>
         ))}

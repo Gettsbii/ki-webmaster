@@ -39,8 +39,8 @@ export function DraftPanel({
       </div>
       {origin === "ai" ? (
         <div className="space-y-3">
-          <Alert className="border-emerald-300 bg-emerald-50/60">
-            <Sparkles className="text-emerald-700" aria-hidden />
+          <Alert className="border-emerald-400/30 bg-emerald-400/10">
+            <Sparkles className="text-emerald-400" aria-hidden />
             <AlertDescription>
               Claude hat diesen Entwurf aus Ihrem Text erstellt. Rechts sehen Sie die neue Webseite.
             </AlertDescription>
@@ -48,7 +48,7 @@ export function DraftPanel({
           {report && (
             <div className="rounded-lg border p-4 text-sm">
               <p className="flex items-center gap-2 font-medium">
-                <ShieldCheck className="size-4 text-emerald-700" aria-hidden /> Faktenprüfung
+                <ShieldCheck className="size-4 text-emerald-400" aria-hidden /> Faktenprüfung
               </p>
               <p className="mt-1 text-muted-foreground">
                 {report.verified} Angaben stehen wörtlich in Ihrem Text und wurden übernommen.
@@ -75,7 +75,7 @@ export function DraftPanel({
         </div>
       ) : (
         <>
-          <Alert className="border-amber-300 bg-amber-50/60">
+          <Alert className="border-amber-400/30 bg-amber-400/10">
             <AlertDescription>
               Sie sehen eine fiktive Beispielseite. Für Ihren eigenen Entwurf fügen Sie im Schritt „Import“ den Text
               Ihrer alten Webseite ein.
@@ -120,14 +120,14 @@ export function DraftPanel({
       <div className="space-y-2">
         <h3 className="font-medium text-sm">Hinweise</h3>
         {hints.length === 0 && warnings.length === 0 ? (
-          <p className="flex items-center gap-2 text-emerald-700 text-sm">
+          <p className="flex items-center gap-2 text-emerald-400 text-sm">
             <CircleCheck className="size-4" aria-hidden /> Alle Angaben vorhanden.
           </p>
         ) : (
           <ul className="space-y-1.5 text-sm">
             {[...warnings.map((w) => w.message), ...hints].map((text) => (
               <li key={text} className="flex gap-2">
-                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden />
+                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-400" aria-hidden />
                 <span>{text}</span>
               </li>
             ))}

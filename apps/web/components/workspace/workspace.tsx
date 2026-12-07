@@ -121,9 +121,9 @@ export function Workspace({
 
   return (
     <div className="flex flex-col bg-background lg:fixed lg:inset-x-0 lg:top-14 lg:bottom-0 lg:z-30">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-[#090b15]/90 px-4 py-2.5 backdrop-blur-xl">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary font-display font-semibold text-primary text-sm">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-gradient font-display font-semibold text-sm text-white">
             {hostname.slice(0, 1).toUpperCase()}
           </span>
           <div className="min-w-0">
@@ -179,7 +179,7 @@ export function Workspace({
       </div>
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[420px_1fr]">
-        <aside className="flex min-h-0 flex-col border-b lg:border-r lg:border-b-0" aria-label="Assistent">
+        <aside className="flex min-h-0 flex-col border-b bg-[#090b15] lg:border-r lg:border-b-0" aria-label="Assistent">
           <div className="min-h-0 flex-1 overflow-y-auto p-5">
             {step === "import" && (
               <ImportPanel
@@ -232,8 +232,12 @@ export function Workspace({
 
         <section
           aria-label="Vorschau"
-          className="relative flex min-h-[78vh] flex-col bg-[#eef0f5] bg-[radial-gradient(#cfd5e3_1px,transparent_1px)] p-3 [background-size:18px_18px] sm:p-6 lg:min-h-0"
+          className="relative isolate flex min-h-[78vh] flex-col overflow-hidden bg-[#080a14] bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] p-3 [background-size:18px_18px] sm:p-6 lg:min-h-0"
         >
+          <div
+            aria-hidden
+            className="-z-10 -translate-x-1/2 pointer-events-none absolute top-[-30%] left-1/2 h-[80%] w-[90%] rounded-full bg-[radial-gradient(closest-side,rgb(106_90_249/0.28),rgb(54_228_255/0.08)_60%,transparent)] blur-2xl"
+          />
           <div className="min-h-0 flex-1">
             {step === "import" && gen.phase === "plan" ? (
               <div className="h-full overflow-y-auto rounded-2xl">
@@ -291,7 +295,7 @@ export function Workspace({
 
 function CanvasMessage({ children }: { children: ReactNode }) {
   return (
-    <div className="grid h-full min-h-[60vh] place-items-center rounded-2xl border border-white/70 bg-background/70 p-8 text-center shadow-sm backdrop-blur lg:min-h-0">
+    <div className="grid h-full min-h-[60vh] place-items-center glass rounded-3xl p-8 text-center lg:min-h-0">
       <div className="max-w-sm">{children}</div>
     </div>
   );

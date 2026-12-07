@@ -6,57 +6,39 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-   VOICE  Werkzeug für Menschen ohne Agentur: klar, selbstbewusst, handwerklich präzise
-   IDEA   Eine Werkstatt: alte Seite rein, neue Seite raus – der Baukasten zeigt die Arbeit live
-   PICTURE die erzeugten Webseiten selbst, groß und echt gerendert
-   COLOUR weißer Grund, Tinte #0b0d17, Kobalt #1240e0 führt, kühle Fläche #eef2ff, Signal #ff5a1f sparsam
-   TYPE   Space Grotesk (Display) + Inter (Text), selbst gehostet
-   LAYOUT Startseite: Titel oben links, breites Eingabefeld, Beispiele als breite Bühne; Arbeitsbereich: Assistent links, Vorschau rechts
-   Kundenseiten nutzen eigene Tokens im Renderer.
+   VOICE  Premium-Werkzeug für Menschen ohne Agentur: ruhig, selbstbewusst, präzise
+   IDEA   Alte Seite rein, neue Seite raus – Licht, Tiefe und eine echte Vorschau statt Versprechen
+   PICTURE Aurora-Verläufe auf fast schwarzem Grund, 3D-geneigte Produktansicht mit echter Renderer-Ausgabe
+   COLOUR Grund #06070d, Text #f3f4fa, Violett #6a5af9 führt, Verlauf Lavendel → Indigo → Cyan, Glas mit feinen Lichtkanten
+   TYPE   Space Grotesk (Display, eng gesetzt) + Inter (Text), selbst gehostet
+   LAYOUT Startseite zentriert mit großem Eingabefeld, Produktansicht, Bento-Raster; Arbeitsbereich: Assistent links, Vorschau rechts
+   Kundenseiten nutzen eigene Tokens im Renderer. Die App läuft immer im dunklen Schema (Klasse „dark“ am html-Element).
 */
-:root {
-  --radius: 0.75rem;
-  --background: oklch(1 0 0);
-  --foreground: #0b0d17;
-  --card: oklch(1 0 0);
-  --card-foreground: #0b0d17;
-  --popover: oklch(1 0 0);
-  --popover-foreground: #0b0d17;
-  --primary: #1240e0;
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: #eef2ff;
-  --secondary-foreground: #0b0d17;
-  --muted: #f4f6fb;
-  --muted-foreground: #5a6072;
-  --accent: #eef2ff;
-  --accent-foreground: #0b0d17;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #e2e6f0;
-  --input: #d5dbea;
-  --ring: #1240e0;
-  --signal: #ff5a1f;
-  --cobalt-deep: #0a2a9e;
-}
-
+:root,
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --radius: 0.85rem;
+  --background: #06070d;
+  --foreground: #f3f4fa;
+  --card: #0c0e18;
+  --card-foreground: #f3f4fa;
+  --popover: #0f1220;
+  --popover-foreground: #f3f4fa;
+  --primary: #6a5af9;
+  --primary-foreground: #ffffff;
+  --secondary: #151830;
+  --secondary-foreground: #f3f4fa;
+  --muted: #11131f;
+  --muted-foreground: #9aa1bb;
+  --accent: #1a1d36;
+  --accent-foreground: #f3f4fa;
+  --destructive: #ff5d6c;
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #8b7dff;
+  --signal: #36e4ff;
+  --cobalt-deep: #5a49ee;
+  --grad-brand: linear-gradient(105deg, #c4b5fd 0%, #8b7dff 35%, #5b8cff 65%, #36e4ff 100%);
 }
 
 @theme inline {
@@ -101,5 +83,124 @@
   h3 {
     @apply font-display;
     letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-brand-gradient {
+    background-image: linear-gradient(105deg, #7c6cff 0%, #5a49ee 45%, #3b6cff 100%);
+  }
+  .glass {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.08),
+      0 0 0 1px rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .hairline-gradient {
+    position: relative;
+  }
+  .hairline-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgb(196 181 253 / 0.55), rgb(255 255 255 / 0.06) 40%, rgb(54 228 255 / 0.35));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Leuchtender, langsam umlaufender Rand (Eingabefeld der Startseite) */
+.glow-ring {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1px;
+  box-shadow:
+    0 30px 80px -20px rgb(106 90 249 / 0.55),
+    0 0 60px -10px rgb(54 228 255 / 0.25);
+}
+.glow-ring-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2200px;
+  height: 2200px;
+  z-index: -1;
+  background: conic-gradient(from 0deg, #6a5af9, #36e4ff, #c4b5fd, #ff6ad5, #6a5af9);
+  transform: translate(-50%, -50%);
+  animation: glow-rotate 8s linear infinite;
+}
+@keyframes glow-rotate {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Aurora-Hintergrund */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-5%, 5%, 0) scale(0.95);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%) no-repeat;
+  background-size: 200% 100%;
+  animation: shimmer 4.5s ease-in-out infinite;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .glow-ring-spinner,
+  .shimmer,
+  .rise {
+    animation: none;
   }
 }

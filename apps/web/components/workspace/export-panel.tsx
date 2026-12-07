@@ -19,11 +19,11 @@ export function ExportPanel({ warnings }: { warnings: ValidationIssue[] }) {
         <li>keine externen Skripte, kein Tracking</li>
       </ul>
       {legal.length > 0 && (
-        <div className="space-y-1.5 rounded-lg border border-amber-300 bg-amber-50/60 p-3 text-sm">
+        <div className="space-y-1.5 rounded-lg border border-amber-400/30 bg-amber-400/10 p-3 text-sm">
           <p className="font-medium">Vor einer Veröffentlichung ergänzen:</p>
           {legal.map((w) => (
             <p key={w.message} className="flex gap-2">
-              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden /> {w.message}
+              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-400" aria-hidden /> {w.message}
             </p>
           ))}
         </div>
