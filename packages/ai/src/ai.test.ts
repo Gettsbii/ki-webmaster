@@ -166,3 +166,58 @@ describe("generateSiteModel", () => {
     expect(failing.ok || failing.error.code).toBe("AI_UNAVAILABLE");
   });
 });
+
+describe("mehrstufige Generierung", () => {
+  const input = { sourceUrl: "https://holzwurm.example/", sourceText: SOURCE };
+  const d = draft();
+  const plan = {
+    siteName: d.siteName,
+    industry: "craft" as const,
+    summary: "Tischlerei für Möbel nach Maß.",
+    found: [{ label: "Kontaktdaten", detail: "Telefon, E-Mail, Adresse" }],
+    missing: ["Impressum"],
+    style: { mood: "Warm und handwerklich", theme: d.theme },
+    pages: [
+      {
+        slug: "",
+        title: "Start",
+        navLabel: "Start",
+        purpose: "Überblick",
+        sections: [{ type: "hero" as const, heading: "Möbel", note: "" }],
+      },
+      {
+        slug: "kontakt",
+        title: "Kontakt",
+        navLabel: "Kontakt",
+        purpose: "Kontakt",
+        sections: [{ type: "contact" as const, heading: "Kontakt", note: "" }],
+      },
+    ],
+  };
+
+  it("liefert Plan, Kontaktdaten und Seiten und setzt sie zu einem geprüften Modell zusammen", async () => {
+    const { assembleDraft, createPlan, extractBusiness, generatePage } = await import("./index");
+    const planResult = await createPlan(input, async () => JSON.stringify(plan));
+    expect(planResult.ok).toBe(true);
+    if (!planResult.ok) return;
+    const business = await extractBusiness(input, async () => JSON.stringify(d.business));
+    const pages = await Promise.all(
+      [0, 1].map((i) => generatePage(input, planResult.value, i, async () => JSON.stringify(d.pages[i]))),
+    );
+    if (!business.ok || !pages.every((p) => p.ok)) throw new Error("Teilschritt fehlgeschlagen");
+    const assembled = assembleDraft(
+      planResult.value,
+      business.value,
+      pages.flatMap((p) => (p.ok ? [p.value] : [])),
+    );
+    const { site } = draftToSiteModel(assembled, { url: input.sourceUrl, text: SOURCE });
+    expect(site.pages.map((p) => p.id)).toEqual(["start", "kontakt"]);
+    expect(site.business.email.value).toBe("info@holzwurm.example");
+  });
+
+  it("meldet ungültigen Plan nach Korrekturversuch", async () => {
+    const { createPlan } = await import("./index");
+    const result = await createPlan(input, async () => '{"siteName": "x"}');
+    expect(result.ok || result.error.code).toBe("AI_INVALID_OUTPUT");
+  });
+});

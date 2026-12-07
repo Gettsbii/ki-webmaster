@@ -19,6 +19,8 @@ import { DraftPanel } from "./draft-panel";
 import { EditPanel } from "./edit-panel";
 import { ExportPanel } from "./export-panel";
 import { ImportPanel } from "./import-panel";
+import { PlanView } from "./plan-view";
+import { useGeneration } from "./use-generation";
 
 type Step = "import" | "draft" | "edit" | "export";
 const STEPS: { id: Step; label: string }[] = [
@@ -94,6 +96,8 @@ export function Workspace({
     go("draft");
   };
 
+  const gen = useGeneration({ sourceUrl, onGenerated: acceptGenerated });
+
   const undo = () => {
     const previous = history.at(-1);
     if (!previous) return;
@@ -157,7 +161,7 @@ export function Workspace({
             <ImportPanel
               hostname={hostname}
               sourceUrl={sourceUrl}
-              onGenerated={acceptGenerated}
+              gen={gen}
               onExamples={() => {
                 chooseFixture(fixture);
                 go("draft");
@@ -168,7 +172,10 @@ export function Workspace({
             <DraftPanel
               origin={origin}
               report={report}
-              onBackToImport={() => setStep("import")}
+              onBackToImport={() => {
+                gen.reset();
+                setStep("import");
+              }}
               fixture={fixture}
               onFixture={chooseFixture}
               site={site}
@@ -197,7 +204,27 @@ export function Workspace({
             <DeviceSwitcher value={device} onChange={setDevice} />
           </div>
           <div className="flex-1">
-            {showPreview ? (
+            {step === "import" && gen.phase === "plan" ? (
+              <PlanView gen={gen} />
+            ) : step === "import" && gen.partialSite ? (
+              <DeviceFrame device={device} address={`${hostname} (entsteht gerade)`}>
+                <SiteFrame site={gen.partialSite} pageId={pageId} onNavigate={setPageId} />
+              </DeviceFrame>
+            ) : step === "import" && (gen.phase === "planning" || gen.phase === "building") ? (
+              <div className="grid h-full place-items-center rounded-xl border border-dashed bg-background/60 p-8 text-center text-sm">
+                <div className="space-y-3">
+                  <div className="mx-auto size-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
+                  <p className="font-medium">
+                    {gen.phase === "planning"
+                      ? "Claude liest Ihre Inhalte und erstellt einen Plan …"
+                      : "Die erste Seite wird geschrieben …"}
+                  </p>
+                  {gen.chars > 0 && (
+                    <p className="text-muted-foreground text-xs">{Math.round(gen.chars / 100) / 10}k Zeichen</p>
+                  )}
+                </div>
+              </div>
+            ) : showPreview ? (
               <DeviceFrame device={device} address={`${hostname} (Vorschau)`}>
                 <SiteFrame site={site} pageId={pageId} onNavigate={setPageId} />
               </DeviceFrame>

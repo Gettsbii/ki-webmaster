@@ -85,52 +85,57 @@ export const DraftSectionSchema = z.discriminatedUnion("type", [
 ]);
 export type DraftSection = z.infer<typeof DraftSectionSchema>;
 
+export const DraftThemeSchema = z.object({
+  primary: Hex,
+  secondary: Hex,
+  accent: Hex,
+  background: Hex,
+  surface: Hex,
+  text: Hex,
+  headingFont: z.enum(FONT_IDS),
+  bodyFont: z.enum(FONT_IDS),
+  radius: z.enum(["none", "sm", "md", "lg"]),
+  layoutVariant: z.enum(["classic", "modern", "bold"]),
+});
+
+export const DraftBusinessSchema = z.object({
+  name: opt(z.string()),
+  email: opt(z.string()),
+  phone: opt(z.string()),
+  street: opt(z.string()),
+  postalCode: opt(z.string()),
+  city: opt(z.string()),
+  openingHours: opt(
+    z.array(
+      z.object({
+        day: z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]),
+        opens: z.string().describe("HH:MM"),
+        closes: z.string().describe("HH:MM"),
+      }),
+    ),
+  ),
+  openingNotes: opt(z.array(z.string())),
+  imprint: opt(z.string()),
+  privacyPolicy: opt(z.string()),
+});
+
+export const DraftPageSchema = z.object({
+  slug: z.string().describe("leer für die Startseite, sonst kurz und kebab-case"),
+  title: z.string(),
+  navLabel: z.string(),
+  seoDescription: opt(z.string()),
+  sections: z.array(DraftSectionSchema),
+});
+
+export type DraftPage = z.infer<typeof DraftPageSchema>;
+export type DraftBusiness = z.infer<typeof DraftBusinessSchema>;
+
 export const DraftSchema = z.object({
   siteName: z.string(),
   description: opt(z.string()),
   industry: IndustrySchema,
-  theme: z.object({
-    primary: Hex,
-    secondary: Hex,
-    accent: Hex,
-    background: Hex,
-    surface: Hex,
-    text: Hex,
-    headingFont: z.enum(FONT_IDS),
-    bodyFont: z.enum(FONT_IDS),
-    radius: z.enum(["none", "sm", "md", "lg"]),
-    layoutVariant: z.enum(["classic", "modern", "bold"]),
-  }),
-  business: z.object({
-    name: opt(z.string()),
-    email: opt(z.string()),
-    phone: opt(z.string()),
-    street: opt(z.string()),
-    postalCode: opt(z.string()),
-    city: opt(z.string()),
-    openingHours: opt(
-      z.array(
-        z.object({
-          day: z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]),
-          opens: z.string().describe("HH:MM"),
-          closes: z.string().describe("HH:MM"),
-        }),
-      ),
-    ),
-    openingNotes: opt(z.array(z.string())),
-    imprint: opt(z.string()),
-    privacyPolicy: opt(z.string()),
-  }),
-  pages: z
-    .array(
-      z.object({
-        slug: z.string().describe("leer für die Startseite, sonst kurz und kebab-case"),
-        title: z.string(),
-        navLabel: z.string(),
-        seoDescription: opt(z.string()),
-        sections: z.array(DraftSectionSchema),
-      }),
-    )
-    .min(1),
+  theme: DraftThemeSchema,
+  business: DraftBusinessSchema,
+  pages: z.array(DraftPageSchema).min(1),
 });
 export type Draft = z.infer<typeof DraftSchema>;
