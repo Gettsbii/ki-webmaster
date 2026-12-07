@@ -1,5 +1,6 @@
 "use client";
 
+import type { ConversionReport } from "@kiw/ai";
 import {
   applyChanges,
   type ChangeOperation,
@@ -45,6 +46,9 @@ export function Workspace({
   const [reached, setReached] = useState<Step>(initialFixture ? "draft" : "import");
   const [fixture, setFixture] = useState<FixtureName>(initialFixture ?? "verein");
   const [site, setSite] = useState<SiteModel>(() => loadFixture(initialFixture ?? "verein"));
+  /** Herkunft des aktuellen Entwurfs: KI aus eingefügtem Text oder fiktive Beispielseite. */
+  const [origin, setOrigin] = useState<"ai" | "example" | null>(initialFixture ? "example" : null);
+  const [report, setReport] = useState<ConversionReport | null>(null);
   const [history, setHistory] = useState<SiteModel[]>([]);
   const lastKey = useRef<string | undefined>(undefined);
   const [device, setDevice] = useState<Device>("desktop");
@@ -59,6 +63,7 @@ export function Workspace({
   };
 
   const chooseFixture = (name: FixtureName) => {
+    setOrigin("example");
     setFixture(name);
     setSite(loadFixture(name));
     setHistory([]);
@@ -79,6 +84,16 @@ export function Workspace({
     [site],
   );
 
+  const acceptGenerated = (generated: SiteModel, conversion: ConversionReport) => {
+    setSite(generated);
+    setOrigin("ai");
+    setReport(conversion);
+    setHistory([]);
+    setPageId(undefined);
+    lastKey.current = undefined;
+    go("draft");
+  };
+
   const undo = () => {
     const previous = history.at(-1);
     if (!previous) return;
@@ -96,7 +111,8 @@ export function Workspace({
           <div className="min-w-0">
             <p className="text-muted-foreground text-xs">Neues Projekt</p>
             <h1 className="flex items-center gap-2 truncate font-semibold">
-              {hostname} <DemoBadge>Demo-Modus</DemoBadge>
+              {hostname} {origin === "example" && <DemoBadge>Beispielseite</DemoBadge>}
+              {origin === "ai" && <DemoBadge>Nicht gespeichert</DemoBadge>}
             </h1>
           </div>
           <nav aria-label="Arbeitsschritte">
@@ -137,9 +153,22 @@ export function Workspace({
 
       <div className="mx-auto grid w-full max-w-[1600px] flex-1 gap-0 lg:grid-cols-[380px_1fr]">
         <aside className="border-b p-5 lg:border-r lg:border-b-0">
-          {step === "import" && <ImportPanel hostname={hostname} onDone={() => go("draft")} />}
+          {step === "import" && (
+            <ImportPanel
+              hostname={hostname}
+              sourceUrl={sourceUrl}
+              onGenerated={acceptGenerated}
+              onExamples={() => {
+                chooseFixture(fixture);
+                go("draft");
+              }}
+            />
+          )}
           {step === "draft" && (
             <DraftPanel
+              origin={origin}
+              report={report}
+              onBackToImport={() => setStep("import")}
               fixture={fixture}
               onFixture={chooseFixture}
               site={site}

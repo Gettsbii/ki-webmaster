@@ -1,8 +1,9 @@
 "use client";
 
+import type { ConversionReport } from "@kiw/ai";
 import type { SiteModel, ValidationIssue } from "@kiw/website-schema";
 import { FIXTURE_LABELS, FIXTURE_NAMES, type FixtureName } from "@kiw/website-schema/fixtures";
-import { AlertTriangle, CircleCheck } from "lucide-react";
+import { AlertTriangle, CircleCheck, ShieldCheck, Sparkles } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -10,12 +11,18 @@ import { DemoBadge } from "./demo-badge";
 import { collectFactHints } from "./fact-hints";
 
 export function DraftPanel({
+  origin,
+  report,
+  onBackToImport,
   fixture,
   onFixture,
   site,
   warnings,
   onNext,
 }: {
+  origin: "ai" | "example" | null;
+  report: ConversionReport | null;
+  onBackToImport: () => void;
   fixture: FixtureName;
   onFixture: (f: FixtureName) => void;
   site: SiteModel;
@@ -28,36 +35,80 @@ export function DraftPanel({
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-semibold text-lg">Entwurf</h2>
-        <DemoBadge />
+        {origin === "example" && <DemoBadge>Beispielseite</DemoBadge>}
       </div>
-      <Alert className="border-amber-300 bg-amber-50/60">
-        <AlertDescription>
-          Die KI-Generierung ist noch nicht angebunden. Wählen Sie eine fiktive Beispielseite, um den Ablauf zu sehen.
-        </AlertDescription>
-      </Alert>
-      {/* MOCK: Auswahl einer Beispielseite statt KI-Entwurf (F-025 bis F-028, M4). */}
-      <fieldset className="grid gap-2">
-        <legend className="mb-2 font-medium text-sm">Beispielseite</legend>
-        {FIXTURE_NAMES.map((name) => (
-          <label
-            key={name}
-            className={cn(
-              "flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
-              name === fixture && "border-primary bg-primary/5",
-            )}
-          >
-            <span>{FIXTURE_LABELS[name]} (fiktiv)</span>
-            <input
-              type="radio"
-              name="fixture"
-              value={name}
-              checked={name === fixture}
-              onChange={() => onFixture(name)}
-              className="accent-primary"
-            />
-          </label>
-        ))}
-      </fieldset>
+      {origin === "ai" ? (
+        <div className="space-y-3">
+          <Alert className="border-emerald-300 bg-emerald-50/60">
+            <Sparkles className="text-emerald-700" aria-hidden />
+            <AlertDescription>
+              Claude hat diesen Entwurf aus Ihrem Text erstellt. Rechts sehen Sie die neue Webseite.
+            </AlertDescription>
+          </Alert>
+          {report && (
+            <div className="rounded-lg border p-4 text-sm">
+              <p className="flex items-center gap-2 font-medium">
+                <ShieldCheck className="size-4 text-emerald-700" aria-hidden /> Faktenprüfung
+              </p>
+              <p className="mt-1 text-muted-foreground">
+                {report.verified} Angaben stehen wörtlich in Ihrem Text und wurden übernommen.
+              </p>
+              {report.dropped.length > 0 && (
+                <>
+                  <p className="mt-2 text-muted-foreground">
+                    Nicht übernommen, weil sie nicht in Ihrem Text stehen ({report.dropped.length}):
+                  </p>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">
+                    {report.dropped.slice(0, 8).map((d) => (
+                      <li key={`${d.field}-${d.value}`}>
+                        {d.field}: <span className="text-foreground">{d.value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          )}
+          <button type="button" onClick={onBackToImport} className="text-primary text-sm hover:underline">
+            Text ändern und neu erstellen
+          </button>
+        </div>
+      ) : (
+        <>
+          <Alert className="border-amber-300 bg-amber-50/60">
+            <AlertDescription>
+              Sie sehen eine fiktive Beispielseite. Für Ihren eigenen Entwurf fügen Sie im Schritt „Import“ den Text
+              Ihrer alten Webseite ein.
+            </AlertDescription>
+          </Alert>
+          {/* MOCK: Fiktive Beispielseiten als Alternative zum KI-Entwurf. */}
+          <fieldset className="grid gap-2">
+            <legend className="mb-2 font-medium text-sm">Beispielseite</legend>
+            {FIXTURE_NAMES.map((name) => (
+              <label
+                key={name}
+                className={cn(
+                  "flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
+                  name === fixture && "border-primary bg-primary/5",
+                )}
+              >
+                <span>{FIXTURE_LABELS[name]} (fiktiv)</span>
+                <input
+                  type="radio"
+                  name="fixture"
+                  value={name}
+                  checked={name === fixture}
+                  onChange={() => onFixture(name)}
+                  className="accent-primary"
+                />
+              </label>
+            ))}
+          </fieldset>
+          <button type="button" onClick={onBackToImport} className="text-primary text-sm hover:underline">
+            Eigenen Entwurf aus meinem Text erstellen
+          </button>
+        </>
+      )}
 
       <div className="rounded-lg border p-4 text-sm">
         <p className="font-medium">Modell geprüft</p>

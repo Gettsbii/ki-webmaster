@@ -9,7 +9,7 @@
 - Monorepo-Grundgerüst lauffähig:
   - pnpm-Workspaces, TypeScript 7 strict (`tsconfig.base.json`), Vitest 5, Biome 2 (Lint + Format).
   - `apps/web`: Next.js 16.5, React 19.3, Tailwind CSS 4.3, shadcn/ui (Button, Card, Badge, Alert). Seiten: Startseite, `/projekte` (sichtbar als „In Entwicklung“ gekennzeichnet, keine Attrappe), 404-Seite, Fehlerseite. Deutsch, Sprunglink „Zum Inhalt“.
-  - `pnpm typecheck`, `pnpm lint`, `pnpm test` (67 Tests), `pnpm build` sind grün.
+  - `pnpm typecheck`, `pnpm lint`, `pnpm test` (77 Tests), `pnpm build` sind grün.
 - `packages/website-schema` v1 implementiert: Zod-Schemas für `SiteModel` (10 Abschnittstypen, Fakten mit Herkunft, Theme mit kuratierten Schriften), `validateSite`, `applyChanges` (16 Operationen, atomar, Faktenregel für KI), `migrateSite`, `sectionCatalog`, Kontrastberechnung. 45 Unit-Tests.
 - Drei fiktive Modell-Fixtures unter `packages/website-schema/fixtures/` (Verein, DJ, Handwerk), importierbar über `@kiw/website-schema/fixtures`.
 - **App-Rahmen (ADR-016):** Landingpage mit geprüfter URL-Eingabe; Arbeitsbereich `/arbeitsbereich` mit Schritten Import → Entwurf → Bearbeiten → Export, Vorschau-Frame (Mobil/Tablet/Desktop, Seitennavigation). Import-Fortschritt und KI-Entwurf sind sichtbar als Demo gekennzeichnet; Bearbeiten (Farben, Schriften, Ecken, Texte, Rückgängig) läuft echt über `applyChanges`, ohne Speicherung. Vorschau zeigt seit 2026-12-07 die echte Renderer-Ausgabe. Screenshots: Projektdateien `vorschau/`.
@@ -18,6 +18,7 @@
 
 ## Zuletzt abgeschlossen
 
+- Echte KI-Generierung in der Vorschau (ADR-019): Text der alten Seite einfügen → Claude erstellt Entwurf → Faktenabgleich gegen den Text → Renderer. Paket `@kiw/ai` mit 10 Tests. Artefakt deklariert die Fähigkeit `sample`.
 - Startseite: Bereich „Beispiele ansehen“ (auch im Kopfmenü) öffnet die drei fiktiven Beispielseiten direkt im Arbeitsbereich (`/arbeitsbereich?beispiel=verein|dj|handwerk`).
 - `website-renderer` (ADR-018): alle 10 Abschnittstypen mit Varianten, Theme → CSS, Rechtstexte als eigene Seiten, Exportprüfung; 10 Tests. Arbeitsbereich und Startseite zeigen die echte Renderer-Ausgabe im iframe. Startseite optisch überarbeitet.
 - Klickbare Vorschau als privates Claude-Artefakt „KI-Webmaster – Vorschau“ (ADR-017): `pnpm --filter @kiw/web build:preview`, danach neu veröffentlichen. Commits bleiben lokal, bis Jens einen Stand freigibt.
@@ -37,7 +38,7 @@
 
 ## Nächste konkrete Schritte
 
-1. **Echte Generierung (wartet auf Jens' Entscheidung):** Variante A: KI-Entwurf direkt im Vorschau-Artefakt über Claude (`sample`-Fähigkeit), Inhalte der alten Seite vorerst per Einfügen. Variante B: Test-App auf Vercel mit echtem URL-Import (crawler) und Anthropic-API (Konto und Schlüssel von Jens nötig).
+1. Rückmeldung von Jens zur KI-Generierung mit einer echten alten Webseite einarbeiten (Qualität der Texte und Gestaltung).
 2. Bearbeiten erweitern (Abschnitte hinzufügen/verschieben, Texte aller Abschnitte), Layoutvariante wählbar.
 3. ZIP-Export mit `renderSite` + `verifyStaticSite` (im Artefakt über die `downloads`-Fähigkeit möglich).
 

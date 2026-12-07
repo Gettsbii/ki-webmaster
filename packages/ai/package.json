@@ -1,0 +1,15 @@
+{
+  "name": "@kiw/ai",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@kiw/website-schema": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

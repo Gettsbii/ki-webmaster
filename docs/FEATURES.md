@@ -38,10 +38,10 @@
 | F-022 | Inhalte strukturieren | P0 | M3 | F-019, F-020 | offen |
 | F-023 | Fehlende/unsichere Angaben markieren | P0 | M3 | F-022 | offen |
 | F-024 | Importstatus und Fehler anzeigen | P0 | M3 | F-017, [Jobs] | Mock |
-| F-025 | Strukturiertes Webseitenmodell erzeugen | P0 | M4 | [Schema], [AI], F-022 | Mock |
-| F-026 | Branchenspezifische Seitenstruktur | P0 | M4 | F-021, F-025 | offen |
-| F-027 | Automatischer Designvorschlag | P0 | M4 | F-025 | offen |
-| F-028 | Inhalte in Komponenten überführen | P0 | M4 | F-025, [Renderer] | offen |
+| F-025 | Strukturiertes Webseitenmodell erzeugen | P0 | M4 | [Schema], [AI], F-022 | in Arbeit |
+| F-026 | Branchenspezifische Seitenstruktur | P0 | M4 | F-021, F-025 | in Arbeit |
+| F-027 | Automatischer Designvorschlag | P0 | M4 | F-025 | in Arbeit |
+| F-028 | Inhalte in Komponenten überführen | P0 | M4 | F-025, [Renderer] | in Arbeit |
 | F-029 | Responsive Vorschau erzeugen | P0 | M2 | [Renderer] | in Arbeit |
 | F-030 | Generierungskosten erfassen | P0 | M4 | [AI] | offen |
 | F-031 | Generierung wiederholen (Kontingent) | P1 | M4 | F-025, F-072 | offen |

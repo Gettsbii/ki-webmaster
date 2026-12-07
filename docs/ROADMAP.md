@@ -32,7 +32,10 @@ Jeder Meilenstein endet mit grünen Tests, aktualisierter Dokumentation und Comm
 3. ✅ Bearbeiten von Farben, Schriften, Ecken und Texten live über `applyChanges` mit Rückgängig (ohne Speicherung).
 4. Import und KI-Entwurf als gekennzeichnete Demo; Export als „Geplant“.
 
-### M2 – Website-Schema und Renderer (keine externen Konten, keine KI-Kosten)
+### M2 – Website-Schema und Renderer
+
+Vorgezogen (2026-12-07, ADR-019): KI-Entwurf aus eingefügtem Text in der Vorschau (`@kiw/ai`, `generateSiteModel`).
+ (keine externen Konten, keine KI-Kosten)
 1. ✅ `website-schema`: `SiteModel` v1, `ChangeOperation`, `validateSite`, `applyChanges`, Faktenregel, Fixtures (Verein, Musiker/DJ, Handwerk).
 2. ✅ (2026-12-07) `website-renderer`: HTML-Builder mit Escaping, Theme → CSS, Abschnitte Hero, Text, Leistungen (F-050), Galerie (F-049), Öffnungszeiten (F-051), Kontakt (F-053), CTA, Fußzeile mit Impressum-/Datenschutz-Verweis.
 3. ✅ (2026-12-07, Grundumfang) Branchenabschnitte Veranstaltungen (F-044), Team (F-046), Auftritte (F-047).
